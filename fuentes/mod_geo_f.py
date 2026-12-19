@@ -1,4 +1,4 @@
-# rev. F (19/12/2026): SIN cámara de arriba. La placa M4 es el techo de la caja y lleva soldado UN caño de salida Ø182 x 300 (M7)
+# rev. F (19/12/2026): SIN cámara de arriba. La placa M4 es el techo de la caja y lleva soldado UN caño de salida Ø195 x 1,5 x 160 (M7, caño comprado)
 # con la boquilla de 1" atravesándolo; la araña va adentro de ese caño. Salen M5, M6, M8 y el bastidor de la turbina.
 # GEOMETRÍA DEL MÓDULO DE RECUPERACIÓN CON CARTUCHO PARADO (uno por boca del túnel, turbina arriba) – rev. E (11/12/2026)
 # rev. E: caja JUSTA para 1 cartucho Ø325: 450 de ancho (antes 800). Boca 450 x 1070 = 0,48 m2: con ≈ 900 m3/h que deja
@@ -54,17 +54,18 @@ D90, D45 = dpl(90), dpl(45)      # 1,077 y 0,324
 
 # ----------------------------------------------------------------- salida a la turbina
 ZS = ZC                          # cuello de salida en el techo: centrado sobre el cartucho
-CUE_H = 300.0                    # rev. F: caño de salida Ø182 x 300 soldado arriba de la placa
-CUE_FLAT = DUC_FLAT              # 567,84 (igual que el ducto del kit)
+CUE_H = 160.0                    # rev. F2: caño Ø195 x 1,5 (el que hay) cortado a 160, soldado arriba de la placa
+CUE_OD, CUE_E = 195.0, 1.5
 
-Y_DUC = (YPT, YPT + CUE_H)       # 1803,2 a 2103,2
-R_DO, R_DI = DUC_OD / 2, DUC_ID / 2   # 91 / 89,75
-Y_NZ = 1918.2                    # eje de la boquilla (sopla 80 arriba de la boca del cartucho)
+Y_DUC = (YPT, YPT + CUE_H)       # 1803,2 a 1963,2
+R_DO, R_DI = CUE_OD / 2, CUE_OD / 2 - CUE_E   # 97,5 / 96
+NZ_H = 75.0                      # eje de la boquilla a 75 de la placa (codo 8 arriba de la tapita de la tuerca)
+Y_NZ = YPT + NZ_H                # 1878,2
 NZ_X0 = XC + CODO_A - ROSCA      # 246: punta de adentro (entra 17 en el codo centrado en el eje)
-NZ_X1 = XC + R_DO + 29.0         # 345: punta de afuera (29 afuera del caño: rosca 17 + 12 para soldar)
-NZ_L = round(NZ_X1 - NZ_X0, 1)   # 99
+NZ_L = 105.0                     # caño 1" cortado a 105 y roscado en las 2 puntas
+NZ_X1 = NZ_X0 + NZ_L             # 351: queda 28,5 afuera del caño (rosca 17 + 11,5 para soldar)
 # ----------------------------------------------------------------- araña (arriba de la placa, ADENTRO del caño) y varilla
-BAR_R1 = R_DI - 0.25             # 89,5: rev. F los brazos llegan a la pared del caño (se sueldan a ella)
+BAR_R1 = R_DI - 0.25             # 95,75: rev. F los brazos llegan a la pared del caño (se sueldan a ella)
 BAR_L = BAR_R1 - HUB_D / 2       # 97
 Y_BAR = (YPT, YPT + BAR_W)       # 1803,2 a 1828,6
 Y_HUB = (Y_BAR[1] - HUB_L, Y_BAR[1])     # 1783,6 a 1828,6 (asoma 16,4 abajo de la placa)
@@ -177,8 +178,8 @@ def items(con_manguera=True):
             add(28, _cyl("Nivelador M12", "bulon", "y", 0, Y_PIE[0], xm, zm, 6))
             add(28, _cyl("Taco nivelador", "goma", "y", 0, 6, xm, zm, 15))
     if con_manguera:
-        add(31, _cyl("Manguera Ø180", "manguera", "y", Y_DUC[1] - 60, Y_DUC[1] + 250, XC, ZS, 97, 90))
-        add(32, _cyl("Abrazadera Ø180", "abraz", "y", Y_DUC[1] - 40, Y_DUC[1] - 26, XC, ZS, 99.5))
+        add(31, _cyl("Manguera Ø200", "manguera", "y", Y_DUC[1] - 60, Y_DUC[1] + 250, XC, ZS, 104, 98))
+        add(32, _cyl("Abrazadera Ø200", "abraz", "y", Y_DUC[1] - 40, Y_DUC[1] - 26, XC, ZS, 106.5))
     return I
 
 
@@ -223,9 +224,7 @@ def piezas():
     p.loops.append(rect(WX, L_RAMPA)); P.append(p)
     p = Pieza("M4", "Placa techo", 'Chapa 3.2mm (1-8 pulg)', TP, 1, "Techo de la caja: Ø176 al centro del cartucho")
     p.loops.append(rect(WX, DEP)); p.circles.append((ZC + T, XC, HOLE / 2)); P.append(p)
-    # M7 caño de salida: rolado a Ø182 ext., costura del lado de la BOCA; el Ø34 de la boquilla queda en el medio (lado del fondo)
-    p = Pieza("M7", "Cano de salida", "BWG18 1.25mm", T, 1, "Rolar a Ø182 ext. Costura del lado de la boca; Ø34 hacia el fondo")
-    p.loops.append(rect(round(CUE_FLAT, 1), CUE_H)); p.circles.append((round(CUE_FLAT, 1) / 2, Y_NZ - Y_DUC[0], 17.0)); P.append(p)
+    # M7: ya no es chapa (caño Ø195 x 1,5 comprado, cortado a 160) → sin DXF
     p = Pieza("M9", "Tapa pulmon ciega", 'Chapa 6.35mm (1-4 pulg)', 6.35, 1, "Disco Ø89")
     p.circles.append((44.5, 44.5, 44.5)); P.append(p)
     p = Pieza("M10", "Tapa pulmon con purga", 'Chapa 6.35mm (1-4 pulg)', 6.35, 1, "Disco Ø89 con Ø11 al centro")
@@ -243,7 +242,7 @@ def pesos():
         "M2": ar(pz["M2"].loops[0]) * T * KG_ACERO,
         "M3": WX * L_RAMPA * T * KG_ACERO,
         "M4": (WX * DEP - math.pi * (HOLE / 2) ** 2) * TP * KG_ACERO,
-        "M7": CUE_FLAT * CUE_H * T * KG_ACERO,
+        "M7": math.pi * (CUE_OD - CUE_E) * CUE_H * CUE_E * KG_ACERO,
         "tapa": math.pi * 44.5 ** 2 * 6.35 * KG_ACERO,
         "pie": PIE * PIE_X * 6.35 * KG_ACERO,
         "brazo": BAR_L * BAR_W * BAR_T * KG_ACERO,

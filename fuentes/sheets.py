@@ -74,7 +74,7 @@ def indice():
         ["P-02", "M2", "Fondo (desarrollo, agujeros y plegado)", "BWG18 (1,25)", "1", "láser + plegar"],
         ["P-03", "M3", "Rampa", "BWG18 (1,25)", "1", "láser"],
         ["P-04", "M4", "Placa del cartucho = techo de la caja", "Chapa 1/8\" (3,2)", "1", "láser"],
-        ["P-05", "M7", "Caño de salida Ø182 x 300", "BWG18 (1,25)", "1", "láser + rolar"],
+        ["P-05", "M7", "Caño de salida Ø195 x 160 (y corte del caño de 250)", "Caño Ø195 x 1,5 (ya está)", "1", "sierra + agujerear"],
         ["P-06", "15–26", "Pulmón – conjunto soldado y prueba", "varios", "1", "soldar + probar"],
         ["P-07", "15", "Pulmón – caño Ø89 x 3,5 (corte, bisel, agujeros)", "Caño Ø89 x 3,5 (ya está)", "1", "sierra + agujerear"],
         ["P-08", "M9 M10 17", "Pulmón – tapas y planchuela", "1/4\" + planchuela 2\"x1/4\"", "2 + 1", "láser / sierra"],
@@ -82,26 +82,27 @@ def indice():
         ["P-10", "8 9", "Araña: brazos y tuerca ciega", "Planch. 1\"x1/4\" + tuerca M16", "4 + 1", "sierra + soldar"],
         ["P-11", "10 11 12", "Varilla M16 y cuelgue del cartucho", "Varilla M16 zincada", "1", "sierra"],
         ["P-12", "27 28 M11", "Pata 40x40 y pie regulable", "Caño 40x40x1,6 + 1/4\"", "4 + 4", "sierra + soldar"],
+        ["P-13", "T1", "Caño de la turbina (sobre su tapa Ø340)", "Caño Ø195 x 1,5 (resto)", "1", "soldar"],
     ]
     table(pg, 20, 38, ["Hoja", "Pieza N°", "Qué es", "Material", "Cant.", "Proceso"], rows, [16, 24, 92, 52, 16, 36], 3.3)
-    y = 38 + 3.3 * 1.95 * 13 + 10
+    y = 38 + 3.3 * 1.95 * 14 + 10
     heading(pg, 20, y, "Qué cambió de la rev. E a la F", 3.6)
     pg.mtext((24, y + 7), ["Sale la cámara de arriba: ya no van el frente superior M5, el techo M6, la base de la turbina M8 ni el bastidor.",
-                           "La placa M4 pasa a ser el techo de la caja y lleva soldado UN caño Ø182 x 300 (M7) que va directo a la manguera de la turbina.",
-                           "La boquilla de 1\" va soldada atravesando ese caño; la araña queda ADENTRO del caño (brazos de 77,5 y 75,5).",
+                           "La placa M4 pasa a ser el techo de la caja y lleva soldado UN caño Ø195 x 1,5 x 160 (M7, del caño que hay) que va directo a la manguera Ø200 de la turbina.",
+                           "La boquilla de 1\" va soldada atravesando ese caño; la araña queda ADENTRO del caño (brazos de 83,75 y 81,75). El resto del caño (≈ 88) va soldado sobre la tapa de la turbina (P-13).",
                            "Los planos de conjunto Modulo_Recuperacion_Planos.pdf son de la rev. E: para la parte de arriba NO usarlos."], 3.1)
     notas = [
         "## Cómo leer estos planos",
         "Medidas en mm. Tolerancia general ISO 2768-mK si no se indica otra.",
-        "Las piezas de chapa (M1, M2, M3, M4, M7, M9, M10, M11) se cortan de los DXF de la carpeta DXF_modulo_revF: estos planos son para CONTROLAR el corte y para PLEGAR.",
+        "Las piezas de chapa (M1, M2, M3, M4, M9, M10, M11) se cortan de los DXF de la carpeta DXF_modulo_revF: estos planos son para CONTROLAR el corte y para PLEGAR.",
         "En rojo a trazos: líneas de pliegue (no se cortan).",
         "En rojo con bandera: soldaduras (código S..).",
         "## Supuestos a verificar antes de fabricar",
         "Plegado: K 0,45 y radio interior = espesor. Plegar una probeta antes de cortar todo.",
         "Cartucho: boca Ø215. Medir el real antes de cortar la placa M4.",
-        "Turbina: manguera Ø180. Si es otra, cambia solo el caño M7.",
+        "Caño de salida: Ø195 x 1,5. Si se usa otro caño, cambian M7, la boquilla y los brazos.",
         "## La turbina",
-        "Va aparte, donde quede cómoda (piso o ménsula), unida con la manguera Ø180.",
+        "Va aparte, donde quede cómoda (piso o ménsula), unida con la manguera Ø200. Boca de chupar Ø150 en una tapa Ø340: lleva soldado el caño T1 (P-13).",
     ]
     pg.frame(notas, notas_x=NX)
     return pg
@@ -283,7 +284,7 @@ def m4():
     pg.circle(c, 325 / 2 * s, 0.3, BLUE, "#dbe7fb", "3 1.2")
     pg.circle(c, 215 / 2 * s, 0.3, BLUE, GRIS, "3 1.2")
     pg.circle(c, 88 * s, LW_VIS, fill="#fff")
-    pg.circle(c, 91 * s, 0.35, "#555", dash="2 1")
+    pg.circle(c, 97.5 * s, 0.35, "#555", dash="2 1")
     pg.center(c, 162.5 * s, 4)
     for a in range(4):            # brazos de la araña (adentro del caño)
         ang = math.radians(a * 90)
@@ -305,7 +306,7 @@ def m4():
     pg.vdim(Y(0), Y(225), X(452.5), X(452.5), X(452.5) + 8, "225", above=False, size=3.0)
     pg.diam(c, 88 * s, 135, "Ø176 pasante", 14)
     pg.leader((c[0] + 140 * s, c[1] - 30 * s), (X(452.5) + 12, Y(400)), "corona Ø215–Ø325: sella el cartucho (ABAJO)", 2.9)
-    pg.leader((c[0] + 64 * s, c[1] - 64 * s), (X(452.5) + 12, Y(340)), "caño M7 Ø182 soldado ARRIBA (P-05)", 2.9)
+    pg.leader((c[0] + 64 * s, c[1] - 64 * s), (X(452.5) + 12, Y(340)), "caño M7 Ø195 soldado ARRIBA (P-05)", 2.9)
     pg.leader((c[0] + 50 * s, c[1] - 1.5), (X(452.5) + 12, Y(290)), "araña adentro del caño (P-10)", 2.9)
     pg.rect(X(0), 247.5, 452.5 * s, 3.2 * s * 3, 0.4, fill=GRIS2)
     pg.text((X(226), 255.5), "espesor 3,2 (1/8\") – vista de costado ampliada x3 en el espesor", 2.8)
@@ -330,64 +331,73 @@ def m4():
 # =====================================================================================================  P-05 M7 CAÑO DE SALIDA
 @sheet
 def m7():
-    pg = Page("P-05", None, "M7 – CAÑO DE SALIDA Ø182 x 300", "M7 Caño de salida", "BWG18 (1,25) SAE 1010", "1", "1:3 / 1:4")
+    pg = Page("P-05", None, "M7 – CAÑO DE SALIDA Ø195 x 160", "M7 Caño de salida", "Caño Ø195 x 1,5 (ya está)", "1", "1:3 / 1:2")
+    # ---- corte del caño de 250 (1:3), visto de costado
     s = 1 / 3
-    ox, oy = 40, 136
-    W_, H_ = 567.8, 300.0
-    pg.rect(ox, oy - H_ * s, W_ * s, H_ * s, LW_VIS, fill=GRIS)
-    hc = (ox + 283.9 * s, oy - 115 * s)
-    pg.circle(hc, 17 * s, LW_VIS, fill="#fff"); pg.center(hc, 17 * s, 3)
-    pg.view_title((ox + W_ * s / 2, 16), "DESARROLLO (chapa plana antes de rolar) – visto desde AFUERA", "1:3")
-    pg.hdim(ox, ox + W_ * s, oy, oy, oy + 10, "567,8 (= π x 180,75, fibra media)", above=False)
-    pg.vdim(oy - H_ * s, oy, ox, ox, ox - 8, "300")
-    pg.hdim(ox, hc[0], hc[1], hc[1], oy - 40, "283,9 (al medio)", size=3.0)
-    pg.vdim(hc[1], oy, hc[0], hc[0], hc[0] + 16, "115", size=3.0, above=False)
-    pg.diam(hc, 17 * s, 40, "Ø34 – boquilla 1\"", 12)
-    pg.text((ox + 3, oy - 3), "ABAJO (lado de la placa)", 2.9, "start")
-    pg.text((ox + W_ * s - 3, oy - H_ * s + 5), "ARRIBA (entra la manguera Ø180)", 2.9, "end")
-    pg.text((ox + 2, oy - H_ * s + 14), "costura", 2.8, "start", color=RED)
-    pg.text((ox + W_ * s - 2, oy - H_ * s + 14), "costura", 2.8, "end", color=RED)
-    pg.text((ox + W_ * s * 0.78, oy - 25), "rolar: los 2 cantos de 300 se juntan", 3.0, color=RED)
-    # rolado, visto de arriba 1:4
-    k = 1 / 4
-    cx, cy = 72, 205
-    heading(pg, 25, 160, "ROLADO – visto de ARRIBA (1:4)")
-    pg.circle((cx, cy), 91 * k, LW_VIS, fill=GRIS); pg.circle((cx, cy), 89.75 * k, LW_VIS, fill="#fff"); pg.center((cx, cy), 91 * k, 4)
-    pg.rect(cx + 89.75 * k - 0.5, cy - 16.7 * k, 30 * k + 1, 33.4 * k, 0.4, fill="#b7c3cf")
-    pg.text((cx + 91 * k + 12, cy - 2), "boquilla → FONDO", 2.8, "start")
-    pg.weld((cx - 91 * k, cy), (cx - 12, cy + 34), "S6", "costura, lado BOCA")
-    pg.diam((cx, cy), 91 * k, -40, "Ø182 fuera / Ø179,5 dentro", 14)
-    # corte sobre la placa 1:4
-    k2 = 1 / 4
-    bx, by = 205, 238
+    x0, y0 = 30, 40
+    D = 195 * s
+    pg.view_title((x0 + 125 * s, 16), "CORTAR EL CAÑO DE 250 EN 2 PEDAZOS", "1:3")
+    pg.rect(x0, y0, 160 * s, D, LW_VIS, fill=GRIS)
+    pg.rect(x0 + 162 * s, y0, 88 * s, D, LW_VIS, fill="#d7dde3")
+    pg.line((x0 + 161 * s, y0 - 5), (x0 + 161 * s, y0 + D + 5), 0.5, RED, dash="2 1")
+    pg.text((x0 + 80 * s, y0 + D / 2 - 3), "M7", 4.2, bold=True)
+    pg.text((x0 + 80 * s, y0 + D / 2 + 3), "módulo", 2.9)
+    pg.text((x0 + 206 * s, y0 + D / 2 - 3), "T1", 4.2, bold=True)
+    pg.text((x0 + 206 * s, y0 + D / 2 + 3), "turbina", 2.9)
+    pg.hdim(x0, x0 + 160 * s, y0 + D, y0 + D, y0 + D + 9, "160", above=False)
+    pg.hdim(x0 + 162 * s, x0 + 250 * s, y0 + D, y0 + D, y0 + D + 9, "≈ 88 (lo que queda)", size=2.9, above=False)
+    pg.hdim(x0, x0 + 250 * s, y0, y0, y0 - 7, "250 (el caño que hay)", size=3.0)
+    pg.vdim(y0, y0 + D, x0, x0, x0 - 7, "Ø195")
+    pg.text((x0 + 161 * s, y0 + D + 20), "corte con disco ≈ 2, a escuadra (marcar con una tira de papel alrededor)", 2.8, color=RED)
+    # ---- M7 de costado (1:2): agujero de la boquilla
+    k = 1 / 2
+    cx, yb = 205, 128                      # yb = punta de abajo
+    W = 195 * k; H = 160 * k
+    pg.view_title((cx, 16), "M7 – visto desde el FONDO (lado del pulmón)", "1:2")
+    pg.rect(cx - W / 2, yb - H, W, H, LW_VIS, fill=GRIS)
+    pg.axis((cx, yb - H - 5), (cx, yb + 5))
+    hc = (cx, yb - 75 * k)
+    pg.circle(hc, 17 * k, LW_VIS, fill="#fff"); pg.center(hc, 17 * k, 3)
+    pg.diam(hc, 17 * k, 35, "Ø34 – boquilla 1\"", 14)
+    pg.vdim(hc[1], yb, cx + W / 2, cx + W / 2, cx + W / 2 + 8, "75", above=False)
+    pg.vdim(yb - H, yb, cx - W / 2, cx - W / 2, cx - W / 2 - 8, "160")
+    pg.hdim(cx - W / 2, cx + W / 2, yb, yb, yb + 9, "Ø195 x 1,5", above=False)
+    pg.text((cx, yb - H + 5), "ARRIBA: entra la manguera Ø200 (60)", 2.8)
+    pg.text((cx, yb - 3), "ABAJO (va contra la placa)", 2.8)
+    # ---- corte sobre la placa (1:3)
+    k2 = 1 / 3
+    bx, by = 110, 250
     def Yc(y): return by - (y - 1803.2) * k2
-    heading(pg, 160, 160, "CÓMO QUEDA – corte por el eje (1:4)")
-    pg.rect(bx - 140 * k2, by, 280 * k2, 3.2 * k2 + 0.4, 0.3, fill="#888")
-    pg.text((bx - 140 * k2 - 2, by + 1), "placa M4", 2.8, "end")
+    heading(pg, 25, 160, "CÓMO QUEDA – corte por el eje (1:3)")
+    pg.rect(bx - 150 * k2, by, 300 * k2, 3.2 * k2 + 0.4, 0.3, fill="#888")
+    pg.text((bx - 150 * k2 - 2, by + 1), "placa M4", 2.8, "end")
     for sg in (-1, 1):
-        x_ = bx + sg * 90.4 * k2
-        pg.rect(x_ - 0.35, Yc(2103.2), 0.7, 300 * k2, 0.2, fill="#555")
-        pg.rect(x_ + sg * 2.2 - 0.9, Yc(2153.2), 1.8, 110 * k2, 0.2, fill="#222")
-    pg.rect(bx - 89.5 * k2, Yc(1828.6), 179 * k2, 25.4 * k2, 0.3, fill=GRIS2)
-    pg.rect(bx + 21 * k2, Yc(1918.2) - 16.7 * k2, 99 * k2, 33.4 * k2, 0.3, fill="#b7c3cf")
-    pg.rect(bx - 20 * k2, Yc(1938.2), 40 * k2, 58 * k2, 0.3, fill="#b7c3cf")
-    pg.arrow((bx, Yc(1850)), (0, 1), 2, BLUE)
-    pg.vdim(Yc(1918.2), by, bx + 125 * k2, bx + 125 * k2, bx + 125 * k2 + 6, "115", size=2.8, above=False)
-    pg.vdim(Yc(2103.2), by, bx - 125 * k2, bx - 125 * k2, bx - 125 * k2 - 6, "300", size=2.8)
-    pg.leader((bx + 93 * k2, Yc(2120)), (bx + 30, Yc(2190)), "manguera Ø180 (calza 60)", 2.7)
-    pg.leader((bx - 60 * k2, Yc(1818)), (bx - 45, Yc(1880)), "araña (P-10)", 2.7)
-    pg.weld((bx + 91 * k2, by - 0.3), (bx + 36, by + 7), "S7", "a1,5 a la vuelta")
+        x_ = bx + sg * 96.75 * k2
+        pg.rect(x_ - 0.4, Yc(1963.2), 0.8, 160 * k2, 0.2, fill="#555")
+        pg.rect(x_ + sg * 2.4 - 1, Yc(2023.2), 2.0, 120 * k2, 0.2, fill="#222")
+    pg.rect(bx - 95.75 * k2, Yc(1828.6), 191.5 * k2, 25.4 * k2, 0.3, fill=GRIS2)
+    pg.rect(bx + 21 * k2, Yc(1878.2) - 16.7 * k2, 105 * k2, 33.4 * k2, 0.3, fill="#b7c3cf")
+    pg.rect(bx - 20 * k2, Yc(1898.2), 40 * k2, 58 * k2, 0.3, fill="#b7c3cf")
+    pg.arrow((bx, Yc(1836)), (0, 1), 2, BLUE)
+    pg.vdim(Yc(1878.2), by, bx + 135 * k2, bx + 135 * k2, bx + 135 * k2 + 6, "75", size=2.8, above=False)
+    pg.vdim(Yc(1963.2), by, bx + 135 * k2, bx + 135 * k2, bx + 135 * k2 + 18, "160", size=2.8, above=False)
+    pg.vdim(Yc(1963.2), Yc(1903.2), bx + 112 * k2, bx + 112 * k2, bx + 112 * k2 + 4, "60", size=2.6)
+    pg.leader((bx + 100 * k2, Yc(1990)), (bx + 45, Yc(2020)), "manguera Ø200 + abrazadera (agarra 60)", 2.7)
+    pg.leader((bx - 60 * k2, Yc(1818)), (bx - 62, Yc(1850)), "araña (P-10)", 2.7)
+    pg.leader((bx - 20 * k2, Yc(1880)), (bx - 62, Yc(1910)), "codo: 8 arriba de la tapita", 2.7)
+    pg.weld((bx + 97.5 * k2, by - 0.3), (bx + 45, by + 7), "S7", "a1,5 a la vuelta, continuo")
     notas = [
-        "## Rolar",
-        "Rolar a Ø182 por fuera (la manguera de la turbina es Ø180 interior y calza por afuera).",
-        "La costura (S6) queda del lado de la BOCA y el Ø34 queda del lado del FONDO, mirando al pulmón.",
-        "S6: a tope, puntos cada 40, después corrido. Amolar por afuera en los 60 de arriba: si queda cordón, la manguera no calza.",
+        "## Cortar",
+        "Del caño Ø195 x 1,5 de 250: un pedazo de 160 (M7, este) y lo que queda, ≈ 88, para la turbina (T1, hoja P-13).",
+        "Puntas a escuadra y sin rebaba. Amolar por afuera los 60 de arriba: si queda rebaba la manguera no entra.",
+        "## Agujero",
+        "Ø34 a 75 de la punta de ABAJO, del lado que mira al FONDO (pulmón). Mecha copa Ø34 o escalonada.",
         "## Antes de soldarlo a la placa (en el banco)",
         "1. Araña adentro, al ras de la punta de ABAJO (P-10): se suelda desde abajo, que está a mano.",
         "2. Boquilla por el Ø34 con el codo de adentro mirando abajo (P-09), soldada S10 por afuera.",
-        "3. Caño centrado sobre el Ø176 de la placa M4: S7 a la vuelta por afuera, continuo.",
-        "## Si la turbina NO es Ø180",
-        "Esta es la única pieza que cambia: desarrollo = π x (diámetro exterior − 1,25).",
+        "3. Caño centrado sobre el Ø176 de la placa M4: S7 a la vuelta por afuera, continuo. Poco amperaje: la pared es de 1,5.",
+        "## Manguera",
+        "Flexible Ø200 interior: calza por afuera del Ø195 y se aprieta con abrazadera. Si queda floja, una vuelta de cinta de aluminio debajo.",
     ]
     pg.frame(notas, notas_x=NX)
     return pg
@@ -630,7 +640,7 @@ def boquilla():
     pg = Page("P-09", None, "BOQUILLA 1\" EN EL CAÑO DE SALIDA", "13 Boquilla + 14 codo", "Caño hierro negro 1\" roscado", "1 + codo + cupla", "1:1")
     x0, yc = 40, 52
     r = 33.4 / 2; ri = 26.6 / 2
-    L = 99
+    L = 105
     pg.rect(x0, yc - r, L, 2 * r, LW_VIS, fill=GRIS)
     pg.line((x0, yc - ri), (x0 + L, yc - ri), 0.25, dash="2 1"); pg.line((x0, yc + ri), (x0 + L, yc + ri), 0.25, dash="2 1")
     pg.axis((x0 - 6, yc), (x0 + L + 6, yc))
@@ -639,23 +649,23 @@ def boquilla():
             xx = xe + sg * (1 + k_ * 1.85)
             pg.line((xx, yc - r), (xx + sg * 0.9, yc - r + 1.6), 0.2); pg.line((xx, yc + r), (xx + sg * 0.9, yc + r - 1.6), 0.2)
     pg.view_title((x0 + L / 2, 16), "BOQUILLA – caño de hierro negro 1\"", "1:1")
-    pg.hdim(x0, x0 + L, yc + r, yc + r, yc + r + 12, "99 ± 1", above=False)
+    pg.hdim(x0, x0 + L, yc + r, yc + r, yc + r + 12, "105 ± 1", above=False)
     pg.hdim(x0, x0 + 17, yc - r, yc - r, yc - r - 7, "17", size=2.8)
     pg.hdim(x0 + L - 17, x0 + L, yc - r, yc - r, yc - r - 7, "17", size=2.8)
     pg.vdim(yc - r, yc + r, x0 + L, x0 + L, x0 + L + 9, "Ø33,4", above=False)
     pg.text((x0 + L + 22, yc - 4), "rosca R1\" en las 2 puntas", 3.0, "start")
     pg.text((x0 + L + 22, yc + 1), "(el caño es simétrico)", 2.9, "start")
     # montaje 1:1, corte horizontal por el eje
-    ax, by = 70, 175                       # ax = eje del caño de salida
+    ax, by = 64, 175                       # ax = eje del caño de salida
     heading(pg, 25, 96, "CÓMO QUEDA – corte por el eje de la boquilla (1:1)")
-    for xw in (89.75,):
-        pg.hatch_poly([(ax + xw, by - 55), (ax + 91, by - 55), (ax + 91, by + 55), (ax + xw, by + 55)])
-    pg.line((ax - 89.75, by - 55), (ax - 89.75, by + 55), 0.25, dash="3 1.5")
+    for xw in (96,):
+        pg.hatch_poly([(ax + xw, by - 55), (ax + 97.5, by - 55), (ax + 97.5, by + 55), (ax + xw, by + 55)])
+    pg.line((ax - 96, by - 55), (ax - 96, by + 55), 0.25, dash="3 1.5")
     pg.axis((ax, by - 60), (ax, by + 62))
     pg.rect(ax + 21, by - r, L, 2 * r, LW_VIS, fill=GRIS)
     h = 21
     pg.poly([(ax + 38, by - h), (ax - h, by - h), (ax - h, by + 38), (ax + h, by + 38), (ax + h, by + h), (ax + 38, by + h)], LW_VIS, fill="#b7c3cf")
-    xc0 = ax + 120 - 17
+    xc0 = ax + 126 - 17
     pg.rect(xc0, by - 20, 40, 40, LW_VIS, fill="#b7c3cf")
     xe0 = xc0 + 23
     pg.rect(xe0 + 17, by - 19, 12, 38, LW_VIS, fill="#d9b25b")
@@ -664,30 +674,30 @@ def boquilla():
     pg.arrow((ax, by + 52), (0, 1), 3, BLUE)
     pg.line((ax, by + 39), (ax, by + 49), 0.5, BLUE)
     pg.text((ax, by + 60), "sopla abajo, a la boca del cartucho", 2.9, color=BLUE)
-    pg.text((ax + 91 + 2, by - 58), "pared del caño M7", 2.9, "start")
+    pg.text((ax + 97.5 + 2, by - 58), "pared del caño M7", 2.9, "start")
     pg.text((ax - 30, by - 30), "ADENTRO del caño", 3.0, bold=True)
     pg.text((ax + 140, by - 30), "AFUERA", 3.0, bold=True)
     pg.hdim(ax, ax + 21, by - h, by - h, by - h - 8, "21", size=2.8)
-    pg.hdim(ax + 21, ax + 89.75, by - r, by - r, by - h - 8, "68,75 adentro", size=2.8)
-    pg.hdim(ax + 91, ax + 120, by + r, by + r, by + 30, "29 afuera", size=2.8, above=False)
-    pg.weld((ax + 91.5, by - r - 0.3), (ax + 108, by - 44), "S10", "a1,5 a la vuelta, por AFUERA")
+    pg.hdim(ax + 21, ax + 96, by - r, by - r, by - h - 8, "75 adentro", size=2.8)
+    pg.hdim(ax + 97.5, ax + 126, by + r, by + r, by + 30, "28,5 afuera", size=2.8, above=False)
+    pg.weld((ax + 98, by - r - 0.3), (ax + 114, by - 44), "S10", "a1,5 a la vuelta, por AFUERA")
     pg.leader((xc0 + 20, by + 20), (xc0 + 10, by + 40), "cupla 1\"", 2.9)
     pg.leader((xe0 + 50, by + 15), (xe0 + 40, by + 44), "espiga 1\" + manguera 1\" al pulmón", 2.9)
     pg.text((ax - 25, by - 46), "codo de ADENTRO centrado en el eje,", 2.8, "start")
     pg.text((ax - 25, by - 42), "arriba de la tuerca de la araña", 2.8, "start")
     notas = [
         "## Pedirlo hecho",
-        "Caño de hierro negro de 1\" (el común de gas/agua). Pedirlo en la casa de sanitarios CORTADO a 99 y ROSCADO en las 2 puntas: no hay que roscar nada.",
+        "Caño de hierro negro de 1\" (el común de gas/agua). Pedirlo en la casa de sanitarios CORTADO a 105 y ROSCADO en las 2 puntas: no hay que roscar nada.",
         "Rosca R1\" (la común de los accesorios), unos 17 mm en cada punta.",
         "## Armar (en el banco, caño M7 todavía suelto)",
         "1. Enroscar el codo de 1\" en una punta, con teflón y bien apretado. Esa es la punta de ADENTRO.",
-        "2. Pasar la boquilla por el Ø34 del caño M7 desde ADENTRO (entra por la punta de abajo del caño): quedan 29 afuera.",
+        "2. Pasar la boquilla por el Ø34 del caño M7 desde ADENTRO (entra por la punta de abajo del caño): quedan 28,5 afuera.",
         "3. Girarla hasta que el codo mire A PLOMO hacia abajo y quede centrado en el eje del caño.",
         "4. Puntear y soldar S10 por AFUERA a la vuelta, continuo.",
         "## Afuera",
         "Cupla 1\" + espiga 1\" con teflón. De ahí, manguera 1\" con 2 abrazaderas hasta la espiga de la llave esférica del pulmón.",
         "## Altura",
-        "El eje queda a 115 de la placa: la boquilla sopla ≈ 80 arriba de la boca del cartucho.",
+        "El eje queda a 75 de la placa: la salida del codo queda 8 arriba de la tapita de la tuerca de la araña.",
     ]
     pg.frame(notas, notas_x=NX)
     return pg
@@ -697,7 +707,7 @@ def boquilla():
 HEX_AF, HEX_L, CAP = 24.0, 48.0, 30.0
 HEX_AC = HEX_AF * 2 / math.sqrt(3)            # 27,7 entre puntas
 NUT_BAJO = HEX_L - 25.4 - 3.2                 # 19,4 asoma por debajo de la placa
-BR_A, BR_B, R_TIP = 77.5, 75.5, 89.5           # brazos contra caras / contra puntas; punta a 89,5 del eje
+BR_A, BR_B, R_TIP = 83.75, 81.75, 95.75        # brazos contra caras / contra puntas; punta a 95,75 del eje
 
 
 def hexagono(pg, c, af, s, fill=GRIS2, w=0.4):
@@ -710,9 +720,9 @@ def hexagono(pg, c, af, s, fill=GRIS2, w=0.4):
 def arania():
     pg = Page("P-10", None, "ARAÑA: BRAZOS Y TUERCA CIEGA", "8 Brazos + 9 Tuerca ciega", "Planch. 1\"x1/4\" + tuerca M16", "4 brazos + 1 tuerca", "1:1 / 1,6:1 / 1:2")
     bx, by = 30, 50
-    heading(pg, 30, 18, "8 – BRAZOS (1:1): 2 de 77,5 y 2 de 75,5")
+    heading(pg, 30, 18, "8 – BRAZOS (1:1): 2 de 83,75 y 2 de 81,75")
     pg.rect(bx, by, BR_A, 25.4, LW_VIS, fill=GRIS)
-    pg.hdim(bx, bx + BR_A, by + 25.4, by + 25.4, by + 34, "77,5 (x2) / 75,5 (x2) ± 0,3", above=False)
+    pg.hdim(bx, bx + BR_A, by + 25.4, by + 25.4, by + 34, "83,75 (x2) / 81,75 (x2) ± 0,3", above=False)
     pg.vdim(by, by + 25.4, bx, bx, bx - 7, "25,4")
     pg.rect(bx + 90, by, 6.35, 25.4, LW_VIS, fill=GRIS2)
     pg.hdim(bx + 90, bx + 96.35, by + 25.4, by + 25.4, by + 34, "6,35", size=2.8, above=False)
@@ -742,8 +752,8 @@ def arania():
     k = 0.5
     ax, ay = 85, 200
     heading(pg, 25, 132, "ARMADO ADENTRO DEL CAÑO M7 – vista de abajo (1:2)")
-    pg.circle((ax, ay), 91 * k, 0.4, fill=GRIS)
-    pg.circle((ax, ay), 89.75 * k, 0.4, fill="#fff")
+    pg.circle((ax, ay), 97.5 * k, 0.4, fill=GRIS)
+    pg.circle((ax, ay), 96 * k, 0.4, fill="#fff")
     pg.circle((ax, ay), 88 * k, 0.25, "#555", dash="2 1")
     for a in range(4):
         ang = math.radians(a * 90)
@@ -755,17 +765,17 @@ def arania():
     hexagono(pg, (ax, ay), HEX_AF, k)
     pg.center((ax, ay), 95 * k, 4)
     lx = ax + 62
-    pg.leader((ax + 30 * k, ay - 1), (lx, ay - 30), "brazos de 77,5: contra las CARAS de la tuerca", 2.9)
-    pg.leader((ax + 1, ay - 40 * k), (lx, ay - 40), "brazos de 75,5: contra las PUNTAS", 2.9)
-    pg.leader((ax + 64 * k, ay + 64 * k), (lx, ay + 34), "caño M7 Ø182 x 1,25", 2.9)
+    pg.leader((ax + 30 * k, ay - 1), (lx, ay - 30), "brazos de 83,75: contra las CARAS de la tuerca", 2.9)
+    pg.leader((ax + 1, ay - 40 * k), (lx, ay - 40), "brazos de 81,75: contra las PUNTAS", 2.9)
+    pg.leader((ax + 64 * k, ay + 64 * k), (lx, ay + 34), "caño M7 Ø195 x 1,5", 2.9)
     pg.leader((ax - 62 * k, ay + 62 * k), (lx, ay + 44), "Ø176 de la placa (abajo, a trazos)", 2.9)
-    pg.hdim(ax, ax + R_TIP * k, ay + 2, ay + 2, ay + 56, "89,5 punta al eje (0,25 de luz)", size=2.8, above=False)
+    pg.hdim(ax, ax + R_TIP * k, ay + 2, ay + 2, ay + 56, "95,75 punta al eje (0,25 de luz)", size=2.8, above=False)
     pg.weld((ax + 89.5 * k, ay - 1.6), (lx, ay - 16), "S9", "brazo–caño: a3, por adentro")
     pg.weld((ax + 6, ay + 1.6), (lx, ay + 14), "S8", "brazo–tuerca: a3")
     notas = [
         "## Brazos",
-        "Planchuela 1\" x 1/4\": 2 de 77,5 y 2 de 75,5 (± 0,3), a escuadra.",
-        "Por qué 2 medidas: la tuerca es hexagonal. Los de 77,5 apoyan contra 2 CARAS y los de 75,5 contra 2 PUNTAS. Así las 4 puntas tocan la pared del caño.",
+        "Planchuela 1\" x 1/4\": 2 de 83,75 y 2 de 81,75 (± 0,3), a escuadra.",
+        "Por qué 2 medidas: la tuerca es hexagonal. Los de 83,75 apoyan contra 2 CARAS y los de 81,75 contra 2 PUNTAS. Así las 4 puntas tocan la pared del caño.",
         "## Tuerca ciega (sin torno)",
         "Tuerca de unión M16: hexagonal, 24 entre caras, 48 de largo, rosca de punta a punta. Tapa de chapa 1/8\" de 30 x 30 soldada arriba, cordón CONTINUO (S17).",
         "Antes de soldar la tapa, enroscar un bulón M16 hasta la mitad: protege la rosca de las salpicaduras.",
@@ -910,6 +920,57 @@ def pata():
         "## Arriba",
         "La punta de arriba queda al ras de ARRIBA de la placa M4: 1803,2 del piso con los pies en 30.",
         "Patas a los laterales: S14, filete a1,5, tramos de 30 cada 200.",
+    ]
+    pg.frame(notas, notas_x=NX)
+    return pg
+
+
+# =====================================================================================================  P-13 TURBINA
+@sheet
+def turbina():
+    pg = Page("P-13", None, "T1 – CAÑO DE LA TURBINA (sobre su tapa)", "T1 Caño turbina", "Caño Ø195 x 1,5 (resto del M7)", "1", "1:4 / 1:2")
+    k = 1 / 4
+    cx, cy = 70, 95
+    pg.view_title((cx, 16), "TAPA DE LA TURBINA vista de ARRIBA", "1:4")
+    pg.circle((cx, cy), 170 * k, LW_VIS, fill="#d7dde3")
+    pg.circle((cx, cy), 97.5 * k, LW_VIS, fill=GRIS)
+    pg.circle((cx, cy), 96 * k, 0.3, fill="#d7dde3")
+    pg.circle((cx, cy), 75 * k, LW_VIS, fill="#fff")
+    pg.center((cx, cy), 175 * k, 3)
+    pg.diam((cx, cy), 170 * k, 40, "Ø340 tapa de la turbina (ya está)", 14)
+    pg.diam((cx, cy), 97.5 * k, -25, "caño T1 Ø195 x 1,5", 40)
+    pg.diam((cx, cy), 75 * k, 5, "Ø150 boca de chupar (ya está)", 50)
+    pg.weld((cx + 97.5 * k * 0.7071, cy + 97.5 * k * 0.7071), (cx + 62, cy + 52), "S18", "a1,5 a la vuelta, por afuera")
+    # corte 1:2
+    s = 1 / 2
+    bx, by = 110, 248
+    heading(pg, 25, 152, "CORTE POR EL EJE (1:2)")
+    pg.rect(bx - 120 * s, by, 240 * s, 3, 0.3, fill="#888")
+    pg.rect(bx - 75 * s, by - 0.2, 150 * s, 3.4, 0.2, "#fff", fill="#fff")
+    pg.text((bx - 120 * s - 2, by + 1.5), "tapa", 2.8, "end")
+    for sg in (-1, 1):
+        x_ = bx + sg * 96.75 * s
+        pg.rect(x_ - 0.5, by - 88 * s, 1.0, 88 * s, 0.2, fill="#555")
+        pg.rect(x_ + sg * 3 - 1.2, by - 88 * s - 30 * s, 2.4, 90 * s, 0.2, fill="#222")
+    pg.arrow((bx, by - 40 * s), (0, -1), 2.4, BLUE)
+    pg.text((bx, by + 10), "chupa por el Ø150", 2.8, color=BLUE)
+    pg.vdim(by - 88 * s, by, bx + 115 * s, bx + 115 * s, bx + 115 * s + 6, "≈ 88", size=2.8, above=False)
+    pg.vdim(by - 88 * s, by - 28 * s, bx - 115 * s, bx - 115 * s, bx - 115 * s - 6, "60", size=2.8)
+    pg.hdim(bx - 97.5 * s, bx + 97.5 * s, by - 88 * s, by - 88 * s, by - 88 * s - 22, "Ø195", size=2.8)
+    pg.leader((bx + 100 * s, by - 70 * s), (bx + 35, by - 75), "manguera Ø200 + abrazadera", 2.7)
+    pg.weld((bx + 97.5 * s, by - 0.3), (bx + 40, by + 18), "S18", "a1,5 a la vuelta")
+    notas = [
+        "## Qué es",
+        "El pedazo que sobra del caño Ø195 (≈ 88, hoja P-05) va PARADO sobre la tapa de la turbina, centrado sobre la boca Ø150.",
+        "La manguera Ø200 agarra 60 con abrazadera; quedan ≈ 28 libres arriba de la soldadura.",
+        "## Antes de soldar",
+        "Fijarse que la tapa sea de CHAPA DE ACERO (el imán se pega). Si es de fundición o aluminio NO se suelda: cortar una tapa nueva igual en el láser (Ø340, Ø150 y los mismos agujeros de bulones; pasame la posición de los agujeros).",
+        "Sacar la tapa de la turbina para soldar: el calor no tiene que llegar al rotor ni al motor.",
+        "## Soldar",
+        "Marcar el centro, presentar el caño a escuadra y puntear en 4 lugares. S18: cordón continuo por afuera, poco amperaje (1,5 de pared), alternando lados.",
+        "Que no quede cordón adentro del Ø150: el aire entra por ahí.",
+        "## Por qué Ø150 no molesta",
+        "Es la boca original de la turbina: el caño y la manguera más grandes solo bajan la pérdida.",
     ]
     pg.frame(notas, notas_x=NX)
     return pg

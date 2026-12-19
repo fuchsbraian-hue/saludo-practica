@@ -55,7 +55,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 <div class="cut"><span>todo cortado</span><span id="cutv">sin corte</span></div>
 <h2>Opciones</h2>
 <label class="g"><input type="checkbox" id="trans"> Chapa transparente</label>
-<p class="note"><b>Rev. F:</b> sin cámara de arriba. La placa es el techo de la caja y lleva soldado un solo caño Ø182 que va a la manguera de la turbina. La boquilla de 1" va soldada en ese caño y la araña queda adentro. Llave esférica, pulmón Ø89 x 3,5 y mariposa como antes.<br>Es el mismo modelo que el STEP de Drive.</p>
+<p class="note"><b>Rev. F:</b> sin cámara de arriba. La placa es el techo de la caja y lleva soldado un solo caño Ø195 x 1,5 x 160 que va a la manguera Ø200 de la turbina. La boquilla de 1" va soldada en ese caño y la araña queda adentro. Llave esférica, pulmón Ø89 x 3,5 y mariposa como antes.<br>Es el mismo modelo que el STEP de Drive.</p>
 </aside>
 </main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -72,12 +72,12 @@ const GROUPS=[
  ['Manguera a la turbina','#9aa0a6',/Manguera D|Abrazadera/],
  ['Estructura','#3a3e44',/Pata|Pie |Nivelador|Taco|Larguero|Travesa/]];
 const NICE=[[/^Pulmón caño.*/,'Pulmón: caño Ø89 x 3,5 x 360'],[/^Tapa K6 a/,'M9 tapa ciega del pulmón (arriba)'],[/^Tapa K6 b/,'M10 tapa con purga (abajo)'],
- [/^Boquilla.*/,'Boquilla: caño 1" x 99 roscado, soldado al caño de salida'],[/^M7 caño.*/,'Caño de salida Ø182 x 300 (BWG18 rolado)'],[/^M4 placa.*/,'M4 placa del cartucho = techo de la caja'],[/^Cupla 1.*/,'Cupla 1"'],[/^Espiga 1 pulg .boquilla.*/,'Espiga 1" (boquilla)'],[/^Codo 1 pulg.*/,'Codo 1" adentro del caño: sopla al cartucho'],[/^Codo 1 .*/,'Codo 1"'],[/^Media cupla 1 2.*/,'Media cupla 1/2" (entrada de aire)'],
+ [/^Boquilla.*/,'Boquilla: caño 1" x 105 roscado, soldado al caño de salida'],[/^M7 caño.*/,'Caño de salida Ø195 x 1,5 x 160 (el que hay)'],[/^M4 placa.*/,'M4 placa del cartucho = techo de la caja'],[/^Cupla 1.*/,'Cupla 1"'],[/^Espiga 1 pulg .boquilla.*/,'Espiga 1" (boquilla)'],[/^Codo 1 pulg.*/,'Codo 1" adentro del caño: sopla al cartucho'],[/^Codo 1 .*/,'Codo 1"'],[/^Media cupla 1 2.*/,'Media cupla 1/2" (entrada de aire)'],
  [/^Media cupla 1 4.*/,'Media cupla 1/4" (purga)'],[/^Media cupla 1 ?$/,'Media cupla 1" (salida a la llave)'],[/^Niple 1 ?/,'Niple 1" x 50'],
  [/^Espiga 1 2.*/,'Espiga 1/2" (entrada del compresor)'],[/^Espiga 1 pulg.*/,'Espiga 1" (salida de la llave)'],[/^Espiga codo/,'Espiga 1" (codo de la boquilla)'],
  [/^Llave esferica.*/,'Llave esférica 1" (manual)'],[/^Palanca llave/,'Palanca de la llave esférica'],[/^Manguera 1 pulg/,'Manguera 1"'],
- [/^Manguera D180.*/,'Manguera Ø180 a la turbina'],[/^Abrazadera D180/,'Abrazadera Ø180'],[/^Tuerca union.*/,'Tuerca de unión M16 x 48 (ciega con la tapa)'],
- [/^Tapa tuerca.*/,'Tapa de la tuerca: chapa 1/8" 30 x 30'],[/^Brazo araña 77.*/,'Brazo de la araña 77,5 (contra las caras)'],[/^Brazo araña 75.*/,'Brazo de la araña 75,5 (contra las puntas)'],
+ [/^Manguera D200.*/,'Manguera Ø200 a la turbina'],[/^Abrazadera D200/,'Abrazadera Ø200'],[/^Tuerca union.*/,'Tuerca de unión M16 x 48 (ciega con la tapa)'],
+ [/^Tapa tuerca.*/,'Tapa de la tuerca: chapa 1/8" 30 x 30'],[/^Brazo araña 83.*/,'Brazo de la araña 83,75 (contra las caras)'],[/^Brazo araña 81.*/,'Brazo de la araña 81,75 (contra las puntas)'],
  [/^Varilla.*/,'Varilla roscada M16 x 660'],[/^Tuerca mariposa.*/,'Tuerca mariposa M16'],[/^Arandela goma/,'Arandela de goma Ø60 x 5'],[/^Arandela M16.*/,'Arandela M16'],
  [/^Cartucho fondo/,'Cartucho (fondo ciego)'],[/^Cartucho/,'Cartucho Ø325 x 600'],[/^Planchuela pulm.*/,'Planchuela 2" x 1/4" del pulmón'],[/^Bul.n M8.*/,'Bulón M8'],
  [/^Llave purga/,'Llave de purga 1/4"'],[/^Palanca purga/,'Palanca de la purga']];

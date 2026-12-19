@@ -83,9 +83,9 @@ def nuevos():
     yb = M.Y_BAR
     for s in (-1, 1):
         x0, x1 = sorted((XC + s * HEX_AF / 2, XC + s * (R_DI - 0.25)))
-        P.append(("Brazo araña 77,5", "araña", box(x0, x1, *yb, ZC - 3.175, ZC + 3.175)))
+        P.append(("Brazo araña 83,75", "araña", box(x0, x1, *yb, ZC - 3.175, ZC + 3.175)))
         z0, z1 = sorted((ZC + s * HEX_AC / 2, ZC + s * (R_DI - 0.25)))
-        P.append(("Brazo araña 75,5", "araña", box(XC - 3.175, XC + 3.175, *yb, z0, z1)))
+        P.append(("Brazo araña 81,75", "araña", box(XC - 3.175, XC + 3.175, *yb, z0, z1)))
     nut = hexprism("y", *Y_NUT, XC, ZC, HEX_AF, "z").cut(cyl_at("y", Y_NUT[0] - 1, Y_NUT[1] + 1, XC, ZC, 7.0))
     P.append(("Tuerca union M16 x 48", "tuerca", nut))
     P.append(("Tapa tuerca 30x30 1-8", "araña", box(XC - CAP / 2, XC + CAP / 2, Y_TOP, Y_TOP + 3.2, ZC - CAP / 2, ZC + CAP / 2)))
@@ -111,8 +111,8 @@ def nuevos():
     esp = cyl_at("z", ze, zv1 + 12, XV, YV, 16.7).fuse(hexprism("z", zv1, zv1 + 12, XV, YV, 36, None))
     esp = esp.fuse(cyl_at("z", zv1 + 12, zv1 + 55, XV, YV, 15)).cut(cyl_at("z", ze - 1, zv1 + 56, XV, YV, 11))
     P.append(("Espiga 1 pulg (llave)", "bronce", esp.clean()))
-    xb0, xb1 = M.NZ_X0, M.NZ_X1                                   # boquilla 1": del codo de adentro a 29 afuera del caño
-    P.append(("Boquilla 1 pulg x 99 roscada", "aire", cyl_at("x", xb0, xb1, ZC, Y_NZ, 16.7).cut(cyl_at("x", xb0 - 1, xb1 + 1, ZC, Y_NZ, 13.3))))
+    xb0, xb1 = M.NZ_X0, M.NZ_X1                                   # boquilla 1": del codo de adentro a 28,5 afuera del caño
+    P.append(("Boquilla 1 pulg x 105 roscada", "aire", cyl_at("x", xb0, xb1, ZC, Y_NZ, 16.7).cut(cyl_at("x", xb0 - 1, xb1 + 1, ZC, Y_NZ, 13.3))))
     P.append(("Codo 1 pulg (adentro)", "fitting", cyl_at("x", XC - 20, XC + 38, ZC, Y_NZ, 20).fuse(cyl_at("y", Y_NZ - 38, Y_NZ + 20, XC, ZC, 20))))
     xc0 = xb1 - 17
     P.append(("Cupla 1 pulg", "fitting", cyl_at("x", xc0, xc0 + 40, ZC, Y_NZ, 20).cut(cyl_at("x", xc0 - 1, xc0 + 41, ZC, Y_NZ, 15))))

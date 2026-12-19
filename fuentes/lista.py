@@ -10,7 +10,7 @@ IMG = os.path.join(HERE, "img")
 G = [
  ("CASA DE HIERROS", "#5b6b7a", [
   ("c4040", "Caño estructural 40x40x1,6", "Barra de 6 m. 4 patas de 1766,85 (salen 3 por barra) (hoja P-12).", "2 barras", "caño estructural 40x40x1.6"),
-  ("c1", "Caño de hierro negro 1\" – ROSCADO", "El común de gas/agua. Pedir: \"cortado a 99, roscado en las dos puntas\". Boquilla en el caño de salida (P-09).", "1", "caño hierro negro 1 pulgada roscado"),
+  ("c1", "Caño de hierro negro 1\" – ROSCADO", "El común de gas/agua. Pedir: \"cortado a 105, roscado en las dos puntas\". Boquilla en el caño de salida (P-09).", "1", "caño hierro negro 1 pulgada roscado"),
   ("pl2", "Planchuela 2\" x 1/4\"", "50,8 x 6,35. Pedazo de 500 mm o 1 m. Soporte del pulmón (P-08).", "1", "planchuela hierro 2 x 1/4"),
   ("pl1", "Planchuela 1\" x 1/4\"", "25,4 x 6,35. Pedazo de 500 mm o 1 m. Brazos de la araña (P-10).", "1", "planchuela hierro 1 x 1/4"),
   ("m16", "Varilla roscada M16 x 2 zincada", "1 metro. Que diga M16 (no 5/16). Cuelgue del cartucho (P-11).", "1", "varilla roscada m16 zincada"),
@@ -52,13 +52,13 @@ G = [
   ("bur", "Burlete goma esponja autoadhesivo", "4 x 20 mm aprox. Contra el marco del túnel.", "3 m", "burlete goma esponja autoadhesivo"),
  ]),
  ("VENTILACIÓN / FERRETERÍA INDUSTRIAL", "#5a4a8a", [
-  ("duc", "Manguera flexible Ø180 interior", "Del caño de salida (entra 60 mm por arriba) a la turbina. Medir en obra.", "0,5–1 m", "ducto flexible aluminio"),
-  ("ab180", "Abrazadera para Ø180–200", "O fleje sinfín cortado a medida.", "2", "abrazadera sin fin gran diametro"),
+  ("duc", "Manguera flexible Ø200 interior", "Del caño de salida Ø195 del módulo al caño Ø195 de la turbina (agarra 60 en cada punta). Medir en obra.", "0,5–1 m", "ducto flexible aluminio"),
+  ("ab180", "Abrazadera para Ø200", "Una en cada punta de la manguera. O fleje sinfín cortado a medida.", "2", "abrazadera sin fin gran diametro"),
  ]),
  ("FERRETERÍA Y CONSUMIBLES", "#6b6b2f", [
   ("mig", "Alambre MIG 0,8 – 1 kg", "Macizo ER70S-6 si soldás CON gas; tubular si soldás SIN gas.", "1", "alambre mig 0.8 1 kg"),
   ("sika", "Sikaflex 221 (sellador poliuretano)", "Cartucho 300 ml. Uniones de chapa por adentro.", "2", "sikaflex 221"),
-  ("copa", "Mechas copa Ø30 y Ø18", "O una mecha escalonada. Agujeros del caño del pulmón (Ø89).", "1 + 1", "mecha copa bimetalica"),
+  ("copa", "Mechas copa Ø30, Ø18 y Ø34", "O una mecha escalonada. Ø30 y Ø18: caño del pulmón. Ø34: boquilla en el caño Ø195 (P-05).", "1 + 1 + 1", "mecha copa bimetalica"),
   ("disc", "Discos de corte y discos flap", "115 mm.", "varios", "disco de corte 115 metal"),
   ("fib", "Fibra indeleble", "Marcar \"AFUERA\" y las líneas del caño.", "1", "marcador indeleble"),
   ("anti", "Antióxido / pintura", "Opcional.", "–", "antioxido convertidor"),
@@ -130,7 +130,7 @@ def build(out):
         h.append(f"<div class='sec{np}'>")
         if i == 0:
             h.append("<div class='top'><b style='font-size:14pt;color:#111'>LISTA DE COMPRAS – Módulo de recuperación rev. F</b><br>"
-                     "1 módulo, 1 cartucho, llave esférica manual. Sin chapa. Las hojas P-xx son de Modulo_Recuperacion_Planos_por_pieza.pdf. Los dibujos son ilustrativos: lo que vale es la medida escrita.</div>")
+                     "1 módulo, 1 cartucho, llave esférica manual. Sin chapa ni los caños que ya hay (Ø89 x 3,5 del pulmón y Ø195 x 1,5 de la salida). Las hojas P-xx son de Modulo_Recuperacion_Planos_por_pieza.pdf. Los dibujos son ilustrativos: lo que vale es la medida escrita.</div>")
         h.append(f"<div class='band' style='background:{col}'>{html.escape(store)}<small>{len(items)} producto{"s" if len(items) > 1 else ""}</small></div>")
         for key, name, spec, qty, _q in items:
             h.append(f"<div class='it'><div class='ck'></div><div class='ph'>{img_html(key)}</div>"
