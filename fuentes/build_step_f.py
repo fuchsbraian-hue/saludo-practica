@@ -129,12 +129,16 @@ def nuevos():
 def cartucho_fondo():
     return cyl_at("y", 1200, 1203, XC, ZC, 107.5).cut(cyl_at("y", 1199, 1204, XC, ZC, 8.5))
 
+SUF = "_revF" if len(sys.argv) <= 2 else ""
 asm = cq.Assembly(name="Modulo_Recuperacion_revF")
 cnt = {}
 def put(name, grupo, s):
     cnt[name] = cnt.get(name, 0) + 1
     nm = f"{name}-{cnt[name]}" if cnt[name] > 1 or True else name
     nm = re.sub(r'["/]', " ", nm).replace("Ø", "D")
+    if SUF:   # nombres únicos y sin acentos para SolidWorks (no choca con piezas abiertas de otra revisión)
+        import unicodedata
+        nm = unicodedata.normalize("NFKD", nm).encode("ascii", "ignore").decode() + SUF
     asm.add(s, name=nm, color=cq.Color(*COL.get(grupo, (0.7, 0.7, 0.7))))
 
 for it in M.items():
