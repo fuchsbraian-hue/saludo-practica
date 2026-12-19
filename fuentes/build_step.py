@@ -135,6 +135,7 @@ for it in M.items():
     if it["name"] == "Varilla M16": continue
     g = it.get("grupo", "")
     if it["name"] == "Cartucho": g = "cartucho"
+    if it["name"].startswith("Pulmón caño"): it = dict(it, ri=44.45 - 3.5)      # caño Ø89 x 3,5 (el que hay)
     put(it["name"], g, solid(it))
 put("Cartucho fondo", "cartucho", cartucho_fondo())
 for n, g, s in nuevos():
