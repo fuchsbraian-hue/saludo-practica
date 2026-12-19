@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recuperador 3D rev. E2</title>
-<meta name="claude:search" content="Visor 3D interactivo de un módulo de recuperación de pintura en polvo con cartucho parado: caja de chapa, placa, araña, cartucho, pulmón con llave esférica y estructura. Se gira, se acerca, se ocultan grupos de piezas y se corta el modelo para ver adentro. Parecido a un visor de CAD o eDrawings.">
+<title>Recuperador 3D rev. F</title>
+<meta name="claude:search" content="Visor 3D interactivo de un módulo de recuperación de pintura en polvo con cartucho parado: caja de chapa, placa con un caño de salida, araña, cartucho, pulmón con llave esférica y estructura. Se gira, se acerca, se ocultan grupos de piezas y se corta el modelo para ver adentro. Parecido a un visor de CAD o eDrawings.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap');
 :root{color-scheme:light;--bg:#e9eaec;--ink:#111;--mut:#5a5f66;--line:#c3c7cc;--acc:#ff4f00;--card:#f7f7f8}
@@ -39,7 +39,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 </style>
 </head>
 <body>
-<header><h1>Recuperador – 3D rev. E2</h1><p>Arrastrá para girar · rueda o pellizco para acercar · clic derecho o dos dedos para mover · tocá una pieza para ver qué es</p></header>
+<header><h1>Recuperador – 3D rev. F</h1><p>Arrastrá para girar · rueda o pellizco para acercar · clic derecho o dos dedos para mover · tocá una pieza para ver qué es</p></header>
 <main>
 <div id="vw"><div id="load">Cargando modelo…</div><div id="pick"></div></div>
 <aside>
@@ -55,7 +55,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 <div class="cut"><span>todo cortado</span><span id="cutv">sin corte</span></div>
 <h2>Opciones</h2>
 <label class="g"><input type="checkbox" id="trans"> Chapa transparente</label>
-<p class="note"><b>Cambios de hoy:</b> llave esférica 1" en vez de electroválvula, tuerca de unión M16 con tapa, brazos de 101 y 99, mariposa abajo del cartucho, pulmón Ø89 x 3,5.<br>Es el mismo modelo que el STEP de Drive.</p>
+<p class="note"><b>Rev. F:</b> sin cámara de arriba. La placa es el techo de la caja y lleva soldado un solo caño Ø182 que va a la manguera de la turbina. La boquilla de 1" va soldada en ese caño y la araña queda adentro. Llave esférica, pulmón Ø89 x 3,5 y mariposa como antes.<br>Es el mismo modelo que el STEP de Drive.</p>
 </aside>
 </main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -66,18 +66,18 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 {
 const GROUPS=[
  ['Caja de chapa','#c7ccd1',/^M[12356] /],
- ['Placa y araña','#7d838a',/^M4 |Brazo|Tuerca union|Tapa tuerca/],
+ ['Placa, caño y araña','#7d838a',/^M4 |^M7 |Brazo|Tuerca union|Tapa tuerca/],
  ['Cartucho y cuelgue','#edc74c',/Cartucho|Varilla|Arandela|mariposa/],
- ['Pulmón y aire','#3459a6',/Pulm|Tapa K6|Planchuela|cupla|Niple|Llave|Palanca|Espiga|Manguera 1|Boquilla|Codo|Bul/],
- ['Salida a la turbina','#9aa0a6',/^M7 |^M8 |Manguera D|Abrazadera/],
+ ['Pulmón y aire','#3459a6',/Pulm|Tapa K6|Planchuela|cupla|Cupla|Niple|Llave|Palanca|Espiga|Manguera 1|Boquilla|Codo|Bul/],
+ ['Manguera a la turbina','#9aa0a6',/Manguera D|Abrazadera/],
  ['Estructura','#3a3e44',/Pata|Pie |Nivelador|Taco|Larguero|Travesa/]];
 const NICE=[[/^Pulmón caño.*/,'Pulmón: caño Ø89 x 3,5 x 360'],[/^Tapa K6 a/,'M9 tapa ciega del pulmón (arriba)'],[/^Tapa K6 b/,'M10 tapa con purga (abajo)'],
- [/^Boquilla 1 ?/,'Boquilla: caño 1" x 235 roscado'],[/^Codo 1 .*/,'Codo 1"'],[/^Media cupla 1 2.*/,'Media cupla 1/2" (entrada de aire)'],
+ [/^Boquilla.*/,'Boquilla: caño 1" x 99 roscado, soldado al caño de salida'],[/^M7 caño.*/,'Caño de salida Ø182 x 300 (BWG18 rolado)'],[/^M4 placa.*/,'M4 placa del cartucho = techo de la caja'],[/^Cupla 1.*/,'Cupla 1"'],[/^Espiga 1 pulg .boquilla.*/,'Espiga 1" (boquilla)'],[/^Codo 1 pulg.*/,'Codo 1" adentro del caño: sopla al cartucho'],[/^Codo 1 .*/,'Codo 1"'],[/^Media cupla 1 2.*/,'Media cupla 1/2" (entrada de aire)'],
  [/^Media cupla 1 4.*/,'Media cupla 1/4" (purga)'],[/^Media cupla 1 ?$/,'Media cupla 1" (salida a la llave)'],[/^Niple 1 ?/,'Niple 1" x 50'],
  [/^Espiga 1 2.*/,'Espiga 1/2" (entrada del compresor)'],[/^Espiga 1 pulg.*/,'Espiga 1" (salida de la llave)'],[/^Espiga codo/,'Espiga 1" (codo de la boquilla)'],
  [/^Llave esferica.*/,'Llave esférica 1" (manual)'],[/^Palanca llave/,'Palanca de la llave esférica'],[/^Manguera 1 pulg/,'Manguera 1"'],
- [/^Manguera D180/,'Manguera Ø180 a la turbina'],[/^Abrazadera D180/,'Abrazadera Ø180'],[/^Tuerca union.*/,'Tuerca de unión M16 x 48 (ciega con la tapa)'],
- [/^Tapa tuerca.*/,'Tapa de la tuerca: chapa 1/8" 30 x 30'],[/^Brazo araña 101/,'Brazo de la araña 101 (contra las caras)'],[/^Brazo araña 99/,'Brazo de la araña 99 (contra las puntas)'],
+ [/^Manguera D180.*/,'Manguera Ø180 a la turbina'],[/^Abrazadera D180/,'Abrazadera Ø180'],[/^Tuerca union.*/,'Tuerca de unión M16 x 48 (ciega con la tapa)'],
+ [/^Tapa tuerca.*/,'Tapa de la tuerca: chapa 1/8" 30 x 30'],[/^Brazo araña 77.*/,'Brazo de la araña 77,5 (contra las caras)'],[/^Brazo araña 75.*/,'Brazo de la araña 75,5 (contra las puntas)'],
  [/^Varilla.*/,'Varilla roscada M16 x 660'],[/^Tuerca mariposa.*/,'Tuerca mariposa M16'],[/^Arandela goma/,'Arandela de goma Ø60 x 5'],[/^Arandela M16.*/,'Arandela M16'],
  [/^Cartucho fondo/,'Cartucho (fondo ciego)'],[/^Cartucho/,'Cartucho Ø325 x 600'],[/^Planchuela pulm.*/,'Planchuela 2" x 1/4" del pulmón'],[/^Bul.n M8.*/,'Bulón M8'],
  [/^Llave purga/,'Llave de purga 1/4"'],[/^Palanca purga/,'Palanca de la purga']];
@@ -96,8 +96,8 @@ const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),800);
 const parts=[];const C=new THREE.Vector3(300,1150,370);
 function size(){const w=vw.clientWidth,h=vw.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(vw);
-const V={iso:[[2700,2300,3200],C],frente:[[-3200,1250,370],[0,1150,370]],fondo:[[3800,1250,370],[300,1150,370]],
- izq:[[300,1250,-3600],[300,1150,370]],arriba:[[260,5200,371],[260,1200,370]],pulso:[[1250,1850,700],[480,1650,180]]};
+const V={iso:[[2700,2300,3200],[300,1250,250]],frente:[[-3200,1250,370],[0,1150,370]],fondo:[[3800,1250,370],[300,1150,370]],
+ izq:[[300,1250,-3600],[300,1150,370]],arriba:[[260,5200,371],[260,1200,370]],pulso:[[1300,2150,900],[420,1800,200]]};
 function view(k){const [p,t]=V[k];cam.position.set(...p);oc.target.set(...(t.toArray?t.toArray():t));oc.update()}
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.v)));
 const gEl=document.getElementById('groups');
