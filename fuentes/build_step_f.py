@@ -3,14 +3,8 @@ import sys, math, re
 sys.path.insert(0, "/tmp/claude-0/s/729806773540/scratchpad/src")
 import cadquery as cq
 from cadquery import Vector as V
-import mod_geo as M
-# rev. F: la placa M4 es el techo de la caja; sale cámara limpia, techo, frente superior, cuello, base y bastidor de turbina
-M.YR = M.YP0                                    # 1800: los laterales y el fondo terminan abajo de la placa
-M.LAT = [(0, M.YB0), (M.XI, M.YF0), (M.XI, M.YR), (0, M.YR)]
-M.Y_PATA = (M.Y_PIE[1], M.YPT)                  # patas hasta arriba de la placa (1803,2)
-DUC_Y0 = M.YPT; DUC_L = 300.0; DUC_Y1 = DUC_Y0 + DUC_L   # caño de salida 1803,2 a 2103,2
-R_DO, R_DI = 91.0, 89.75
-Y_NZ = 1918.0                                   # boquilla: mismo alto que antes (sopla 80 arriba de la boca)
+import mod_geo_f as M          # rev. F: placa = techo, un solo caño de salida
+DUC_Y0, DUC_Y1 = M.Y_DUC; R_DO, R_DI = M.R_DO, M.R_DI; Y_NZ = M.Y_NZ
 
 XC, ZC = M.XC, M.ZC
 TUBO = ("Pata 40x40", "Larguero bastidor", "Travesaño bastidor")
@@ -74,7 +68,7 @@ def solid(it):
     return cq.Solid.extrudeLinear(f, V(0, 0, a1 - a0))
 
 # ------------------------------------------------------------------ cambios de hoy
-FUERA = {"M5 frente superior", "M5 pestaña", "M6 techo", "M7 cuello", "M8 base turbina", "Larguero bastidor", "Travesaño bastidor", "M4 placa", "Boquilla 1\"", "Codo 1\" a", "Codo 1\" b", "Espiga codo", "Manguera Ø180", "Abrazadera Ø180", "M1 pestaña frente izq", "M1 pestaña frente der", "Buje araña", "Brazo araña x", "Brazo araña z", "Perilla M16", "Electroválvula", "Bobina EV", "Espiga EV", "Manguera 1\""}
+FUERA = {"M5 frente superior", "M5 pestaña", "M6 techo", "M7 cuello", "M8 base turbina", "Larguero bastidor", "Travesaño bastidor", "M4 placa", "Boquilla 1\"", "Codo 1\" a", "Codo 1\" b", "Espiga codo", "M1 pestaña frente izq", "M1 pestaña frente der", "Buje araña", "Brazo araña x", "Brazo araña z", "Perilla M16", "Electroválvula", "Bobina EV", "Espiga EV", "Manguera 1\""}
 HEX_AF, HEX_L, CAP = 24.0, 48.0, 30.0
 HEX_AC = HEX_AF * 2 / math.sqrt(3)
 Y_TOP = M.Y_BAR[1]                       # 1828,6 arriba de los brazos = arriba de la tuerca
@@ -117,13 +111,7 @@ def nuevos():
     esp = cyl_at("z", ze, zv1 + 12, XV, YV, 16.7).fuse(hexprism("z", zv1, zv1 + 12, XV, YV, 36, None))
     esp = esp.fuse(cyl_at("z", zv1 + 12, zv1 + 55, XV, YV, 15)).cut(cyl_at("z", ze - 1, zv1 + 56, XV, YV, 11))
     P.append(("Espiga 1 pulg (llave)", "bronce", esp.clean()))
-    # placa M4 = techo de la caja (tapa los cantos de laterales y fondo)
-    pl = box(0, M.DEP, M.YP0, M.YPT, -M.T, M.W + M.T).cut(cyl_at("y", M.YP0 - 1, M.YPT + 1, XC, ZC, M.HOLE / 2))
-    P.append(("M4 placa techo", "placa", pl))
-    duc = cyl_at("y", DUC_Y0, DUC_Y1, XC, ZC, R_DO).cut(cyl_at("y", DUC_Y0 - 1, DUC_Y1 + 1, XC, ZC, R_DI))
-    duc = duc.cut(cyl_at("x", XC, XC + 120, ZC, Y_NZ, 17.0))           # Ø34 para la boquilla, del lado del fondo
-    P.append(("M7 caño de salida D182 x 300", "ducto", duc))
-    xb0, xb1 = XC + 21, XC + R_DO + 29                                   # boquilla 1": del codo de adentro a 29 afuera del caño
+    xb0, xb1 = M.NZ_X0, M.NZ_X1                                   # boquilla 1": del codo de adentro a 29 afuera del caño
     P.append(("Boquilla 1 pulg x 99 roscada", "aire", cyl_at("x", xb0, xb1, ZC, Y_NZ, 16.7).cut(cyl_at("x", xb0 - 1, xb1 + 1, ZC, Y_NZ, 13.3))))
     P.append(("Codo 1 pulg (adentro)", "fitting", cyl_at("x", XC - 20, XC + 38, ZC, Y_NZ, 20).fuse(cyl_at("y", Y_NZ - 38, Y_NZ + 20, XC, ZC, 20))))
     xc0 = xb1 - 17
@@ -136,9 +124,6 @@ def nuevos():
     path = cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, tangents=[V(1, 0, 0), V(0, 0, -1)])])
     prof = cq.Wire.makeCircle(19, pts[0], V(1, 0, 0)); prof_i = cq.Wire.makeCircle(12.7, pts[0], V(1, 0, 0))
     P.append(("Manguera 1 pulg", "manguera", cq.Solid.sweep(prof, [prof_i], path, makeSolid=True, isFrenet=False)))
-    # manguera Ø180 a la turbina, calzada 60 sobre el caño
-    P.append(("Manguera D180 a la turbina", "manguera", cyl_at("y", DUC_Y1 - 60, DUC_Y1 + 250, XC, ZC, 97).cut(cyl_at("y", DUC_Y1 - 61, DUC_Y1 + 251, XC, ZC, 90))))
-    P.append(("Abrazadera D180", "abraz", cyl_at("y", DUC_Y1 - 40, DUC_Y1 - 26, XC, ZC, 99.5).cut(cyl_at("y", DUC_Y1 - 41, DUC_Y1 - 25, XC, ZC, 97))))
     return P
 
 def cartucho_fondo():
