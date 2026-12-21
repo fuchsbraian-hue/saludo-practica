@@ -79,8 +79,8 @@ def indice():
         ["P-07", "15", "Pulmón – caño Ø89 x 3,5 (corte, bisel, agujeros)", "Caño Ø89 x 3,5 (ya está)", "1", "sierra + agujerear"],
         ["P-08", "M9 M10 17", "Pulmón – tapas y planchuela", "1/4\" + planchuela 2\"x1/4\"", "2 + 1", "láser / sierra"],
         ["P-09", "13 14", "Boquilla 1\" en el caño de salida", "Caño hierro negro 1\"", "1", "comprar roscado"],
-        ["P-10", "8 9", "Araña: brazos y tuerca ciega", "Planch. 1\"x1/4\" + tuerca M16", "4 + 1", "sierra + soldar"],
-        ["P-11", "10 11 12", "Varilla M16 y cuelgue del cartucho", "Varilla M16 zincada", "1", "sierra"],
+        ["P-10", "M12 M13 9", "Araña: brazos y tuerca ciega", "Chapa 1/4\" + tuerca 1/2\" W", "4 + 1", "láser + soldar"],
+        ["P-11", "10 11 12", "Varilla 1/2\" W y cuelgue del cartucho", "Varilla roscada 1/2\" W", "1", "sierra"],
         ["P-12", "27 28 M11", "Pata 40x40 y pie regulable", "Caño 40x40x1,6 + 1/4\"", "4 + 4", "sierra + soldar"],
         ["P-13", "T1", "Caño de la turbina (sobre su tapa Ø340)", "Caño Ø195 x 1,5 (resto)", "1", "soldar"],
     ]
@@ -94,7 +94,7 @@ def indice():
     notas = [
         "## Cómo leer estos planos",
         "Medidas en mm. Tolerancia general ISO 2768-mK si no se indica otra.",
-        "Las piezas de chapa (M1, M2, M3, M4, M9, M10, M11) se cortan de los DXF de la carpeta DXF_modulo_revF: estos planos son para CONTROLAR el corte y para PLEGAR.",
+        "Las piezas de chapa (M1, M2, M3, M4, M9 a M13) se cortan de los DXF de la carpeta DXF_modulo_revF: estos planos son para CONTROLAR el corte y para PLEGAR.",
         "En rojo a trazos: líneas de pliegue (no se cortan).",
         "En rojo con bandera: soldaduras (código S..).",
         "## Supuestos a verificar antes de fabricar",
@@ -704,10 +704,10 @@ def boquilla():
 
 
 # =====================================================================================================  P-10 ARAÑA
-HEX_AF, HEX_L, CAP = 24.0, 48.0, 30.0
-HEX_AC = HEX_AF * 2 / math.sqrt(3)            # 27,7 entre puntas
-NUT_BAJO = HEX_L - 25.4 - 3.2                 # 19,4 asoma por debajo de la placa
-BR_A, BR_B, R_TIP = 83.75, 81.75, 95.75        # brazos contra caras / contra puntas; punta a 95,75 del eje
+HEX_AF, HEX_L, CAP = 19.05, 38.0, 30.0        # tuerca de unión 1/2" W: 3/4" entre caras x 38
+HEX_AC = HEX_AF * 2 / math.sqrt(3)            # 22 entre puntas
+NUT_BAJO = HEX_L - 25.4 - 3.2                 # 9,4 asoma por debajo de la placa
+BR_A, BR_B, R_TIP = 85.0, 83.5, 95.75          # brazos contra caras / contra puntas; punta a 95,75 del eje
 
 
 def hexagono(pg, c, af, s, fill=GRIS2, w=0.4):
@@ -718,34 +718,34 @@ def hexagono(pg, c, af, s, fill=GRIS2, w=0.4):
 
 @sheet
 def arania():
-    pg = Page("P-10", None, "ARAÑA: BRAZOS Y TUERCA CIEGA", "8 Brazos + 9 Tuerca ciega", "Planch. 1\"x1/4\" + tuerca M16", "4 brazos + 1 tuerca", "1:1 / 1,6:1 / 1:2")
+    pg = Page("P-10", None, "ARAÑA: BRAZOS Y TUERCA CIEGA", "M12 M13 Brazos + 9 Tuerca ciega", "Chapa 1/4\" (láser) + tuerca 1/2\" W", "4 brazos + 1 tuerca", "1:1 / 1,6:1 / 1:2")
     bx, by = 30, 50
-    heading(pg, 30, 18, "8 – BRAZOS (1:1): 2 de 83,75 y 2 de 81,75")
+    heading(pg, 30, 18, "M12 / M13 – BRAZOS (1:1), LÁSER: 2 de 85 y 2 de 83,5")
     pg.rect(bx, by, BR_A, 25.4, LW_VIS, fill=GRIS)
-    pg.hdim(bx, bx + BR_A, by + 25.4, by + 25.4, by + 34, "83,75 (x2) / 81,75 (x2) ± 0,3", above=False)
+    pg.hdim(bx, bx + BR_A, by + 25.4, by + 25.4, by + 34, "M12: 85 (x2) / M13: 83,5 (x2)", above=False)
     pg.vdim(by, by + 25.4, bx, bx, bx - 7, "25,4")
     pg.rect(bx + 90, by, 6.35, 25.4, LW_VIS, fill=GRIS2)
     pg.hdim(bx + 90, bx + 96.35, by + 25.4, by + 25.4, by + 34, "6,35", size=2.8, above=False)
-    pg.text((bx + 38.75, by + 12.7), "planchuela 1\" x 1/4\" DE CANTO", 2.9)
+    pg.text((bx + 38.75, by + 12.7), "chapa 1/4\" – va DE CANTO", 2.9)
     k = 1.6
     cx, ytop = 210, 44
-    heading(pg, 168, 18, "9 – TUERCA DE UNIÓN M16 + TAPA (1,6:1)")
+    heading(pg, 168, 18, "9 – TUERCA DE UNIÓN 1/2\" W + TAPA (1,6:1)")
     pg.text((168, 24), "se compra en la bulonería: no se tornea", 2.9, "start", base="hanging")
     ra, rs, H = HEX_AC / 2 * k, HEX_AC / 4 * k, HEX_L * k
     pg.rect(cx - CAP / 2 * k, ytop - 3.2 * k, CAP * k, 3.2 * k, LW_VIS, fill=GRIS)
     pg.rect(cx - ra, ytop, 2 * ra, H, LW_VIS, fill=GRIS2)
     pg.line((cx - rs, ytop), (cx - rs, ytop + H), 0.3); pg.line((cx + rs, ytop), (cx + rs, ytop + H), 0.3)
-    pg.line((cx - 8 * k, ytop), (cx - 8 * k, ytop + H), 0.25, dash="1.5 0.8")
-    pg.line((cx + 8 * k, ytop), (cx + 8 * k, ytop + H), 0.25, dash="1.5 0.8")
+    pg.line((cx - 6.35 * k, ytop), (cx - 6.35 * k, ytop + H), 0.25, dash="1.5 0.8")
+    pg.line((cx + 6.35 * k, ytop), (cx + 6.35 * k, ytop + H), 0.25, dash="1.5 0.8")
     pg.axis((cx, ytop - 10), (cx, ytop + H + 5))
     for sg in (-1, 1):
         x_ = cx + sg * ra
         pg.poly([(x_, ytop), (x_ + sg * 2.4, ytop), (x_, ytop + 2.4)], 0.2, RED, "#f3b3b3")
-    pg.vdim(ytop, ytop + H, cx - ra, cx - ra, cx - ra - 8, "48")
+    pg.vdim(ytop, ytop + H, cx - ra, cx - ra, cx - ra - 8, "38")
     pg.vdim(ytop - 3.2 * k, ytop, cx - CAP / 2 * k, cx - CAP / 2 * k, cx - ra - 18, "3,2", size=2.8)
-    pg.hdim(cx - ra, cx + ra, ytop + H, ytop + H, ytop + H + 7, "24 entre caras (27,7 entre puntas)", size=2.8, above=False)
+    pg.hdim(cx - ra, cx + ra, ytop + H, ytop + H, ytop + H + 7, "3/4\" = 19 entre caras (22 entre puntas)", size=2.8, above=False)
     pg.leader((cx + CAP / 2 * k - 2, ytop - 3.2 * k), (cx + 32, ytop - 14), "TAPA: chapa 1/8\" de 30 x 30", 2.9)
-    pg.leader((cx + 8 * k, ytop + H * 0.55), (cx + 32, ytop + H * 0.55 + 6), "rosca M16 pasante (de fábrica)", 2.9)
+    pg.leader((cx + 6.35 * k, ytop + H * 0.55), (cx + 32, ytop + H * 0.55 + 6), "rosca 1/2\" W pasante (de fábrica)", 2.9)
     pg.weld((cx + ra + 0.5, ytop + 1), (cx + 30, ytop + 14), "S17", "cordón continuo")
     pg.text((cx, ytop + H + 15), "ARRIBA = lado de la tapa (adentro del caño)", 2.9, bold=True)
     # araña adentro del caño, vista de abajo 1:2
@@ -765,22 +765,22 @@ def arania():
     hexagono(pg, (ax, ay), HEX_AF, k)
     pg.center((ax, ay), 95 * k, 4)
     lx = ax + 62
-    pg.leader((ax + 30 * k, ay - 1), (lx, ay - 30), "brazos de 83,75: contra las CARAS de la tuerca", 2.9)
-    pg.leader((ax + 1, ay - 40 * k), (lx, ay - 40), "brazos de 81,75: contra las PUNTAS", 2.9)
+    pg.leader((ax + 30 * k, ay - 1), (lx, ay - 30), "M12 de 85: contra las CARAS de la tuerca", 2.9)
+    pg.leader((ax + 1, ay - 40 * k), (lx, ay - 40), "M13 de 83,5: contra las PUNTAS", 2.9)
     pg.leader((ax + 64 * k, ay + 64 * k), (lx, ay + 34), "caño M7 Ø195 x 1,5", 2.9)
     pg.leader((ax - 62 * k, ay + 62 * k), (lx, ay + 44), "Ø176 de la placa (abajo, a trazos)", 2.9)
-    pg.hdim(ax, ax + R_TIP * k, ay + 2, ay + 2, ay + 56, "95,75 punta al eje (0,25 de luz)", size=2.8, above=False)
+    pg.hdim(ax, ax + R_TIP * k, ay + 2, ay + 2, ay + 56, "95,75 punta al eje (0,25 de luz con el caño)", size=2.8, above=False)
     pg.weld((ax + 89.5 * k, ay - 1.6), (lx, ay - 16), "S9", "brazo–caño: a3, por adentro")
     pg.weld((ax + 6, ay + 1.6), (lx, ay + 14), "S8", "brazo–tuerca: a3")
     notas = [
         "## Brazos",
-        "Planchuela 1\" x 1/4\": 2 de 83,75 y 2 de 81,75 (± 0,3), a escuadra.",
-        "Por qué 2 medidas: la tuerca es hexagonal. Los de 83,75 apoyan contra 2 CARAS y los de 81,75 contra 2 PUNTAS. Así las 4 puntas tocan la pared del caño.",
+        "Salen del láser en chapa 1/4\" (DXF M12 y M13): 2 de 85 x 25,4 y 2 de 83,5 x 25,4. Ya no hace falta planchuela.",
+        "Por qué 2 medidas: la tuerca es hexagonal. Los de 85 (M12) van contra 2 CARAS y los de 83,5 (M13) contra 2 PUNTAS. Las 4 puntas tocan la pared del caño y contra la tuerca queda ≈ 1,25 de luz, que llena la soldadura S8.",
         "## Tuerca ciega (sin torno)",
-        "Tuerca de unión M16: hexagonal, 24 entre caras, 48 de largo, rosca de punta a punta. Tapa de chapa 1/8\" de 30 x 30 soldada arriba, cordón CONTINUO (S17).",
-        "Antes de soldar la tapa, enroscar un bulón M16 hasta la mitad: protege la rosca de las salpicaduras.",
+        "Tuerca de unión (acople) 1/2\" Whitworth: hexagonal, 3/4\" entre caras, unos 38 de largo, rosca de punta a punta. Sirve una de 19 a 21 entre caras y de 35 a 50 de largo. Tapa de chapa 1/8\" de 30 x 30 soldada arriba, cordón CONTINUO (S17).",
+        "Antes de soldar la tapa, enroscar un bulón 1/2\" W hasta la mitad: protege la rosca de las salpicaduras.",
         "## Armado (en el banco, caño M7 parado sobre una chapa plana)",
-        f"1. Calzar la tuerca centrada con la varilla puesta, asomando 22,6 por ABAJO de la punta del caño ({fmt(NUT_BAJO, 1)} por abajo de la placa: pasa por el Ø176).",
+        f"1. Calzar la tuerca centrada con la varilla puesta, con la tapa al ras de arriba de los brazos: asoma {fmt(HEX_L - 25.4, 1)} por ABAJO de la punta del caño ({fmt(NUT_BAJO, 1)} por abajo de la placa: pasa por el Ø176).",
         "2. Los 4 brazos de canto, en cruz, con su canto de abajo al ras de la punta de abajo del caño: así apoyan sobre la placa.",
         "3. Escuadrar la varilla a 90° en 2 direcciones. Puntear, sacar la varilla y soldar S8 y S9 alternando, desde abajo.",
         "4. Probar la varilla a mano: tiene que entrar hasta la tapa sin forzar.",
@@ -790,15 +790,15 @@ def arania():
 # =====================================================================================================  P-11 VARILLA Y CUELGUE
 @sheet
 def varilla():
-    pg = Page("P-11", None, "VARILLA M16 Y CUELGUE DEL CARTUCHO", "Varilla + cuelgue", "Varilla roscada M16 zincada", "1", "1:3 / 1:5")
+    pg = Page("P-11", None, "VARILLA 1/2\" W Y CUELGUE DEL CARTUCHO", "Varilla + cuelgue", "Varilla roscada 1/2\" W", "1", "1:3 / 1:5")
     s = 1 / 3
     x0, yc = 30, 45
-    pg.rect(x0, yc - 8 * s, 660 * s, 16 * s, LW_VIS, fill=GRIS)
+    pg.rect(x0, yc - 6.35 * s, 660 * s, 12.7 * s, LW_VIS, fill=GRIS)
     for k_ in range(0, 660, 12):
-        pg.line((x0 + k_ * s, yc - 8 * s), (x0 + (k_ + 6) * s, yc + 8 * s), 0.12)
-    pg.rect(x0, yc - 8 * s - 0.6, 32 * s, 16 * s + 1.2, 0.5, RED)
-    pg.view_title((x0 + 110, 16), "10 – VARILLA ROSCADA M16 x 2 (1:3)", None)
-    pg.hdim(x0, x0 + 660 * s, yc + 8 * s, yc + 8 * s, yc + 14, "660 ± 1", above=False)
+        pg.line((x0 + k_ * s, yc - 6.35 * s), (x0 + (k_ + 6) * s, yc + 6.35 * s), 0.12)
+    pg.rect(x0, yc - 6.35 * s - 0.6, 32 * s, 12.7 * s + 1.2, 0.5, RED)
+    pg.view_title((x0 + 110, 16), "10 – VARILLA ROSCADA 1/2\" WHITWORTH (1:3)", None)
+    pg.hdim(x0, x0 + 660 * s, yc + 6.35 * s, yc + 6.35 * s, yc + 14, "660 ± 1", above=False)
     pg.hdim(x0, x0 + 32 * s, yc - 8 * s, yc - 8 * s, yc - 10, "32", size=2.8)
     pg.leader((x0 + 32 * s, yc - 3), (x0 + 30, yc - 14), "marca de pintura: hasta acá entra en la tuerca ciega", 2.9)
     pg.text((x0 + 660 * s + 3, yc), "puntas repasadas 1 x 45°", 2.9, "start")
@@ -827,22 +827,22 @@ def varilla():
     pg.mtext((cx + 4, Y(1560)), ["cartucho", "Ø325 x 600", "boca Ø215", "ARRIBA"], 2.9)
     pg.hdim(cx - 162.5 * s2, cx + 162.5 * s2, Y(1200), Y(1200), Y(1150), "Ø325", above=False, size=3.0)
     pg.vdim(Y(1800), Y(1200), cx + 162.5 * s2, cx + 162.5 * s2, cx + 162.5 * s2 + 8, "600", size=3.0, above=False)
-    pg.leader((cx + 30 * s2, Y(1180)), (cx + 55, Y(1130)), "tuerca mariposa M16 + arandela + goma Ø60x5: A MANO", 2.9)
+    pg.leader((cx + 30 * s2, Y(1180)), (cx + 55, Y(1130)), "mariposa 1/2\" W + arandela + goma Ø60x5: A MANO", 2.9)
     pg.leader((cx + 16 * s2, Y(1810)), (cx + 55, Y(1880)), "tuerca ciega (P-10)", 2.9)
     pg.leader((cx + 107.5 * s2, Y(1799)), (cx + 55, Y(1840)), "junta del cartucho contra la placa: baja ≈ 2", 2.9)
-    pg.text((cx - 4, Y(1400)), "varilla M16", 2.8, "end", rot=-90)
+    pg.text((cx - 4, Y(1400)), "varilla 1/2\" W", 2.8, "end", rot=-90)
     # cartucho: cómo pedirlo
     rows = [["Medidas", "Ø325 x 600, boca Ø215 interior"], ["Boca (arriba)", "abierta, junta de goma o PU"],
-            ["Fondo (abajo)", "cerrado, agujero central Ø17–20"], ["Medio filtrante", "poliéster para polvo (mejor PTFE)"]]
+            ["Fondo (abajo)", "cerrado, agujero central Ø14 (medido)"], ["Medio filtrante", "poliéster para polvo (mejor PTFE)"]]
     heading(pg, 175, 112, "11 – CARTUCHO: CÓMO PEDIRLO")
     table(pg, 175, 120, ["Dato", "Pedir así"], rows, [32, 80], 3.0)
-    rows2 = [["Mariposa", "tuerca mariposa M16 de acero"], ["Goma", "arandela Ø60 x 5, agujero Ø17"],
-             ["Arandela", "plana M16 (DIN 125)"]]
+    rows2 = [["Mariposa", "tuerca mariposa 1/2\" W de acero"], ["Goma", "arandela Ø60 x 5, agujero Ø13"],
+             ["Arandela", "plana 1/2\""]]
     heading(pg, 175, 168, "12 – MARIPOSA, GOMA Y ARANDELA")
     table(pg, 175, 176, ["Pieza", "Pedir así"], rows2, [32, 80], 3.0)
     notas = [
         "## Varilla",
-        "Varilla roscada M16 x 2 zincada (4.6 o mejor) a 660 ± 1. Repasar las 2 puntas 1 x 45° para que entre bien en la tuerca.",
+        "Varilla roscada 1/2\" Whitworth (12 hilos por pulgada), zincada, a 660 ± 1. Pasa por el agujero Ø14 del fondo del cartucho. Repasar las 2 puntas 1 x 45° para que entre bien en la tuerca.",
         "Marcar con pintura a 32 de una punta: es lo que entra en la tuerca ciega.",
         "## Poner el cartucho (desde el túnel)",
         "1. Cartucho apoyado en la rampa con la varilla adentro.",
@@ -851,7 +851,7 @@ def varilla():
         "4. Apretar A MANO hasta que la junta baje ≈ 2 mm. Sin herramientas.",
         "## Sacarlo",
         "Turbina apagada, aire cortado, purga abierta. Sostener el cartucho, sacar la mariposa: baja ≈ 80 y queda en la rampa.",
-        "Meter la mano por arriba del cartucho, desenroscar la varilla (16 vueltas) y sacar todo por la boca, inclinado.",
+        "Meter la mano por arriba del cartucho, desenroscar la varilla (15 vueltas) y sacar todo por la boca, inclinado.",
     ]
     pg.frame(notas, notas_x=NX)
     return pg

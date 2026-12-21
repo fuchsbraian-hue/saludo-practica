@@ -219,15 +219,15 @@ def mariposa(lbl):
 
 
 ICON = {
-    "tu16": lambda: tuerca_larga("M16 x 48 + tapa"),
-    "ma16": lambda: mariposa("M16"),
+    "tu16": lambda: tuerca_larga("1/2\" W + tapa"),
+    "ma16": lambda: mariposa("1/2\" W"),
     "c4040": lambda: tubo_cuadrado("40 x 40 x 1,6"),
     "c3": lambda: tubo_redondo("3\" – pared 4+"),
     "c1": lambda: tubo_redondo("1\" roscado", rosca=True),
     "pl2": lambda: planchuela("2\" x 1/4\""),
     "pl1": lambda: planchuela("1\" x 1/4\""),
     "red32": lambda: redondo("Ø32"),
-    "m16": lambda: varilla("M16"),
+    "m16": lambda: varilla("1/2\" W"),
     "mc1": lambda: media_cupla("1\""),
     "mc12": lambda: media_cupla("1/2\""),
     "mc14": lambda: media_cupla("1/4\""),
@@ -249,7 +249,7 @@ ICON = {
     "b870": lambda: bulon("M8 x 70"),
     "t12": lambda: tuerca("M12"),
     "b1260": lambda: bulon("M12 x 60", tuerca=False),
-    "a16": lambda: arandela("M16"),
+    "a16": lambda: arandela("1/2\""),
     "bt": lambda: bulon("M8 / M10"),
     "ag60": lambda: arandela("Ø60 x 5", GO, 10),
     "tg30": lambda: taco("Ø30 x 6"),

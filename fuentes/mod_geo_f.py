@@ -67,6 +67,7 @@ NZ_X1 = NZ_X0 + NZ_L             # 351: queda 28,5 afuera del caño (rosca 17 + 
 # ----------------------------------------------------------------- araña (arriba de la placa, ADENTRO del caño) y varilla
 BAR_R1 = R_DI - 0.25             # 95,75: rev. F los brazos llegan a la pared del caño (se sueldan a ella)
 BAR_L = BAR_R1 - HUB_D / 2       # 97
+BR_CARA, BR_PUNTA = 85.0, 83.5   # brazos rev. F2 (tuerca de unión 1/2" W, 19 a 21 entre caras): luz ≈ 1,25 que llena la soldadura
 Y_BAR = (YPT, YPT + BAR_W)       # 1803,2 a 1828,6
 Y_HUB = (Y_BAR[1] - HUB_L, Y_BAR[1])     # 1783,6 a 1828,6 (asoma 16,4 abajo de la placa)
 HUB_FONDO = 13.0                 # buje CIEGO: rosca útil 32 (macho de fondo) + 13 (mecha Ø14 x 36 + punta, piso ≥ 4,8)
@@ -231,6 +232,11 @@ def piezas():
     p.circles += [(44.5, 44.5, 44.5), (44.5, 44.5, 5.5)]; P.append(p)
     p = Pieza("M11", "Pie", 'Chapa 6.35mm (1-4 pulg)', 6.35, 4, "50x60, Ø13 a 20 de un canto de 60 (ese canto va al ras de afuera de la pata)")
     p.loops.append(rect(PIE_X, PIE)); p.circles.append((TU / 2, PIE / 2, 6.5)); P.append(p)
+    # brazos de la araña al láser (antes planchuela 1" x 1/4"): 25,4 de alto x largo, vistos de costado
+    p = Pieza("M12", "Brazo arana 85", 'Chapa 6.35mm (1-4 pulg)', 6.35, 2, "Brazo contra las CARAS de la tuerca 1/2 W")
+    p.loops.append(rect(BR_CARA, BAR_W)); P.append(p)
+    p = Pieza("M13", "Brazo arana 83.5", 'Chapa 6.35mm (1-4 pulg)', 6.35, 2, "Brazo contra las PUNTAS de la tuerca 1/2 W")
+    p.loops.append(rect(BR_PUNTA, BAR_W)); P.append(p)
     return P
 
 

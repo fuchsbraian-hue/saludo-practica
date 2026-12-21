@@ -69,11 +69,11 @@ def solid(it):
 
 # ------------------------------------------------------------------ cambios de hoy
 FUERA = {"M5 frente superior", "M5 pestaña", "M6 techo", "M7 cuello", "M8 base turbina", "Larguero bastidor", "Travesaño bastidor", "M4 placa", "Boquilla 1\"", "Codo 1\" a", "Codo 1\" b", "Espiga codo", "M1 pestaña frente izq", "M1 pestaña frente der", "Buje araña", "Brazo araña x", "Brazo araña z", "Perilla M16", "Electroválvula", "Bobina EV", "Espiga EV", "Manguera 1\""}
-HEX_AF, HEX_L, CAP = 24.0, 48.0, 30.0
+HEX_AF, HEX_L, CAP = 19.05, 38.0, 30.0     # tuerca de unión 1/2" W: 3/4" entre caras x 38
 HEX_AC = HEX_AF * 2 / math.sqrt(3)
 Y_TOP = M.Y_BAR[1]                       # 1828,6 arriba de los brazos = arriba de la tuerca
-Y_NUT = (Y_TOP - HEX_L, Y_TOP)           # 1780,6 a 1828,6 (asoma 19,4 abajo de la placa)
-Y_ROD = (Y_NUT[0] + 32 - 660, Y_NUT[0] + 32)   # 1152,6 a 1812,6
+Y_NUT = (Y_TOP - HEX_L, Y_TOP)           # 1790,6 a 1828,6 (asoma 12,6 abajo de la placa)
+Y_ROD = (Y_NUT[0] + 32 - 660, Y_NUT[0] + 32)   # 1162,6 a 1822,6 (entra 32 en la tuerca)
 YV = 1600.0; XV = M.K.XP                 # eje de la cupla 1" del pulmón
 Z_N1 = 201.4                             # punta del niple 1" x 50
 
@@ -82,23 +82,23 @@ def nuevos():
     # araña: brazos de 101 contra las caras (eje x) y de 99 contra las puntas (eje z)
     yb = M.Y_BAR
     for s in (-1, 1):
-        x0, x1 = sorted((XC + s * HEX_AF / 2, XC + s * (R_DI - 0.25)))
-        P.append(("Brazo araña 83,75", "araña", box(x0, x1, *yb, ZC - 3.175, ZC + 3.175)))
-        z0, z1 = sorted((ZC + s * HEX_AC / 2, ZC + s * (R_DI - 0.25)))
-        P.append(("Brazo araña 81,75", "araña", box(XC - 3.175, XC + 3.175, *yb, z0, z1)))
-    nut = hexprism("y", *Y_NUT, XC, ZC, HEX_AF, "z").cut(cyl_at("y", Y_NUT[0] - 1, Y_NUT[1] + 1, XC, ZC, 7.0))
-    P.append(("Tuerca union M16 x 48", "tuerca", nut))
+        x0, x1 = sorted((XC + s * (R_DI - 0.25 - M.BR_CARA), XC + s * (R_DI - 0.25)))
+        P.append(("Brazo araña 85", "araña", box(x0, x1, *yb, ZC - 3.175, ZC + 3.175)))
+        z0, z1 = sorted((ZC + s * (R_DI - 0.25 - M.BR_PUNTA), ZC + s * (R_DI - 0.25)))
+        P.append(("Brazo araña 83,5", "araña", box(XC - 3.175, XC + 3.175, *yb, z0, z1)))
+    nut = hexprism("y", *Y_NUT, XC, ZC, HEX_AF, "z").cut(cyl_at("y", Y_NUT[0] - 1, Y_NUT[1] + 1, XC, ZC, 5.5))
+    P.append(("Tuerca union 1-2 W x 38", "tuerca", nut))
     P.append(("Tapa tuerca 30x30 1-8", "araña", box(XC - CAP / 2, XC + CAP / 2, Y_TOP, Y_TOP + 3.2, ZC - CAP / 2, ZC + CAP / 2)))
-    P.append(("Varilla M16 x 660", "varilla", cyl_at("y", *Y_ROD, XC, ZC, 8)))
+    P.append(("Varilla 1-2 W x 660", "varilla", cyl_at("y", *Y_ROD, XC, ZC, 6.35)))
     # abajo del cartucho: goma (ya está, 1195-1200), arandela y mariposa
-    P.append(("Arandela M16 grande", "bulon", cyl_at("y", 1192, 1195, XC, ZC, 15).cut(cyl_at("y", 1190, 1197, XC, ZC, 8.5))))
-    mar = cyl_at("y", 1176, 1192, XC, ZC, 12).cut(cyl_at("y", 1170, 1200, XC, ZC, 8))
+    P.append(("Arandela 1-2", "bulon", cyl_at("y", 1192, 1195, XC, ZC, 13).cut(cyl_at("y", 1190, 1197, XC, ZC, 7))))
+    mar = cyl_at("y", 1176, 1192, XC, ZC, 10.5).cut(cyl_at("y", 1170, 1200, XC, ZC, 6.35))
     for s in (-1, 1):
         w = cq.Wire.makePolygon([V(XC + s * 10, 1190, ZC), V(XC + s * 36, 1184, ZC), V(XC + s * 34, 1170, ZC),
                                  V(XC + s * 10, 1178, ZC)], close=True)
         wing = cq.Solid.extrudeLinear(cq.Face.makeFromWires(w), V(0, 0, 3)).translate(V(0, 0, -1.5))
         mar = mar.fuse(wing)
-    P.append(("Tuerca mariposa M16", "bulon", mar.clean()))
+    P.append(("Tuerca mariposa 1-2 W", "bulon", mar.clean()))
     # llave esférica 1" (abierta, palanca paralela al caño)
     zv0, zv1 = Z_N1 - 17, Z_N1 - 17 + 85
     zm = (zv0 + zv1) / 2
@@ -127,7 +127,7 @@ def nuevos():
     return P
 
 def cartucho_fondo():
-    return cyl_at("y", 1200, 1203, XC, ZC, 107.5).cut(cyl_at("y", 1199, 1204, XC, ZC, 8.5))
+    return cyl_at("y", 1200, 1203, XC, ZC, 107.5).cut(cyl_at("y", 1199, 1204, XC, ZC, 7))
 
 SUF = "_revF" if len(sys.argv) <= 2 else ""
 asm = cq.Assembly(name="Modulo_Recuperacion_revF")
