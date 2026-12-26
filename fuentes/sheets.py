@@ -438,8 +438,8 @@ def pulmon_conj():
     pg.vdim(Yv(0), Yv(Ltot), cx - 44.5 * s, cx - 44.5 * s, cx - 44.5 * s - 10, "372,7", size=3.0)
     pg.text((cx, Yv(0) - 3), "ARRIBA – M9", 2.9, base="auto")
     pg.text((cx + 5, yb + 70 * s), "purga ABAJO", 2.9, "start")
-    pg.text((cx - r - 13 * s, yc1 - 12), "1\"", 3.0)
-    pg.text((cx + 11, yc2 - 1), "1/2\"", 3.0, "start")
+    pg.text((cx - r - 13 * s, yc1 - 12), "1\" (de costado)", 3.0)
+    pg.text((cx + 11, yc2 - 1), "1/2\" (de frente)", 3.0, "start")
     # ------------------------------------------------ VISTA B: de costado (se ve la planchuela y la cupla 1")
     bx = 140
     pg.view_title((bx, 18), "VISTA B – de costado", "1:2,5")
@@ -461,6 +461,9 @@ def pulmon_conj():
     pg.text((bx + r + 12, yp0 - 3), "FONDO del módulo →", 2.8, "start", base="auto")
     pg.weld((bx + r, Yv(TT + 110)), (bx + r + 30, Yv(TT + 95)), "S11")
     pg.weld((bx - 4, Yv(TT + 145) + 6), (bx - r - 8, Yv(TT + 205)), "S13")
+    pg.text((bx, yc1 - 20 * s - 2.5), "1\" (de frente)", 2.9, base="auto")
+    pg.text((bx - r - 11 * s, yc2 + 13 * s + 4.5), "1/2\" (de costado)", 2.9, base="auto")
+    pg.weld((bx - r - 22 * s, yc2 - 13 * s), (bx - r - 14, yc2 - 26), "S13")
     pg.weld((bx - r, Yv(TT) + 0.3), (bx - r - 20, Yv(TT) - 8), "S12")
     pg.weld((bx - r, Yv(TT + PU_L) - 0.3), (bx - r - 20, Yv(TT + PU_L) + 8), "S12")
     # ------------------------------------------------ DETALLE F
